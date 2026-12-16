@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sistemas Interactivos: Estudio y Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f6fb;
+        --surface: #ffffff;
+        --surface-2: #efecfa;
+        --ink: #1e1a33;
+        --muted: #5d5775;
+        --line: #e0dbf1;
+        --accent: #6d28d9;
+        --accent-strong: #5b21b6;
+        --accent-soft: #ede9fe;
+        --accent-ink: #ffffff;
+        --good: #14713a;
+        --good-bg: #dcf5e5;
+        --good-line: #8fd6ab;
+        --bad: #b3261e;
+        --bad-bg: #fdecea;
+        --bad-line: #f0a9a4;
+        --code-bg: #211a3e;
+        --code-ink: #ece7ff;
+        --shadow: 0 1px 3px rgba(46, 30, 110, 0.10);
+        --bottom-padding: 0px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #12101e;
+          --surface: #1d1932;
+          --surface-2: #282142;
+          --ink: #edeaf8;
+          --muted: #a79fc4;
+          --line: #372f5c;
+          --accent: #a78bfa;
+          --accent-strong: #c4b0fc;
+          --accent-soft: #2d2354;
+          --accent-ink: #1d1438;
+          --good: #5fd68d;
+          --good-bg: #153824;
+          --good-line: #2c6b45;
+          --bad: #ff9d97;
+          --bad-bg: #42201e;
+          --bad-line: #7c3a36;
+          --code-bg: #0c0a18;
+          --code-ink: #ddd3ff;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; }
+      button:focus-visible, a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* Encabezado */
+      .masthead { padding: 26px 0 6px; }
+      .masthead h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(1.55rem, 4.5vw, 2.3rem);
+        line-height: 1.15;
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .masthead h1 .hl { color: var(--accent); }
+      .masthead p { margin: 0; color: var(--muted); max-width: 62ch; }
+
+      /* Pestañas principales */
+      .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        gap: 8px;
+        padding: 12px 0;
+        background: var(--bg);
+      }
+      .tab-btn {
+        flex: 1 1 0;
+        min-height: 52px;
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        box-shadow: var(--shadow);
+      }
+      .tab-btn[aria-selected="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .tab-btn .tab-sub {
+        display: block;
+        font-family: "Public Sans", sans-serif;
+        font-weight: 400;
+        font-size: 0.78rem;
+        opacity: 0.85;
+      }
+
+      /* Layout estudio y test */
+      .layout { display: block; }
+      @media (min-width: 880px) {
+        .layout { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 22px; align-items: start; }
+        .side { position: sticky; top: 88px; }
+      }
+      .side-title {
+        font-family: "Sora", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 10px 0 10px;
+      }
+      .tema-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      @media (min-width: 880px) {
+        .tema-nav { flex-direction: column; flex-wrap: nowrap; }
+      }
+      .tema-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        text-align: left;
+        font-size: 0.95rem;
+        line-height: 1.3;
+      }
+      .tema-btn .num {
+        flex: 0 0 auto;
+        width: 30px; height: 30px;
+        border-radius: 9px;
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .tema-btn .tname { flex: 1 1 auto; }
+      .tema-btn[aria-current="true"] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .tema-btn .badge {
+        flex: 0 0 auto;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--good-bg);
+        color: var(--good);
+        white-space: nowrap;
+      }
+      .tema-btn .badge.mid { background: var(--accent-soft); color: var(--accent-strong); }
+
+      /* Contenido de estudio */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px 26px;
+      }
+      @media (min-width: 880px) { .panel { padding: 30px 34px 34px; } }
+      .panel .tema-kicker {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 4px;
+      }
+      .panel h2.tema-title {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+        line-height: 1.2;
+        margin: 0 0 18px;
+      }
+      .md h2 {
+        font-family: "Sora", sans-serif;
+        font-size: 1.22rem;
+        line-height: 1.3;
+        margin: 30px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid var(--accent-soft);
+      }
+      .md h2:first-child { margin-top: 4px; }
+      .md h3 {
+        font-family: "Sora", sans-serif;
+        font-size: 1.05rem;
+        margin: 24px 0 8px;
+        color: var(--accent-strong);
+      }
+      .md p { margin: 0 0 14px; }
+      .md ul { margin: 0 0 14px; padding-left: 22px; }
+      .md li { margin-bottom: 6px; }
+      .md code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.86em;
+        background: var(--surface-2);
+        border-radius: 6px;
+        padding: 1px 6px;
+        overflow-wrap: anywhere;
+      }
+      .md pre {
+        background: var(--code-bg);
+        color: var(--code-ink);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin: 0 0 16px;
+        overflow-x: hidden;
+      }
+      .md pre code {
+        background: transparent;
+        padding: 0;
+        font-size: 0.84rem;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .mastery {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 6px 18px 12px;
+        margin-top: 28px;
+      }
+      .mastery h2 { border-bottom: none; margin-top: 14px; }
+      .mastery ul { margin-bottom: 8px; }
+
+      /* Escucha: podcast grabado y lector de voz */
+      .listen-stack { display: grid; gap: 14px; margin: 0 0 22px; }
+      .listen-box {
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface-2);
+        padding: 16px;
+      }
+      .listen-box .listen-title {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin: 0 0 2px;
+      }
+      .listen-box .listen-sub { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
+      .listen-box .listen-note { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; }
+      .listen-box audio { width: 100%; min-height: 44px; display: block; }
+      .reader-status { margin: 0 0 10px; font-size: 0.95rem; font-weight: 600; }
+      .reader-controls { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+      .reader-controls .btn { min-height: 46px; padding: 8px 15px; font-size: 0.95rem; }
+      .speed-label {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 0.92rem; font-weight: 600; color: var(--muted);
+        margin-left: auto;
+      }
+      .speed-label select {
+        font: inherit;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        min-height: 46px;
+        padding: 6px 10px;
+      }
+      .reader-bar { margin-top: 12px; }
+      .md .reading-now {
+        background: var(--accent-soft);
+        border-radius: 8px;
+        box-shadow: 0 0 0 6px var(--accent-soft);
+      }
+
+      /* Botones de acción */
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .btn {
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: 2px solid var(--accent);
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+        font-size: 0.98rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--accent-strong);
+      }
+      .btn:disabled { opacity: 0.45; cursor: default; }
+      .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+      .pager .btn { flex: 0 1 auto; }
+
+      /* Test */
+      .global-progress {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow);
+      }
+      .global-progress p { margin: 0 0 8px; font-size: 0.95rem; }
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+      .bar > div {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+      @media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
+      .quiz-head {
+        position: sticky;
+        top: 76px;
+        z-index: 20;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: var(--shadow);
+        margin-bottom: 16px;
+      }
+      .quiz-head .qh-row {
+        display: flex; flex-wrap: wrap; gap: 6px 16px;
+        align-items: baseline; justify-content: space-between;
+      }
+      .quiz-head h2 {
+        font-family: "Sora", sans-serif;
+        font-size: 1.08rem;
+        margin: 0;
+      }
+      .quiz-head .qh-stats { font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+      .quiz-head .bar { margin-top: 10px; }
+      .quiz-head .qh-note { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+      .qcard {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .qcard .qnum {
+        font-family: "Sora", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 6px;
+      }
+      .qcard .qtext { font-weight: 600; margin: 0 0 14px; }
+      .opts { display: grid; gap: 9px; }
+      .opt {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        text-align: left;
+        font-size: 0.97rem;
+        line-height: 1.45;
+      }
+      .opt .letter {
+        flex: 0 0 auto;
+        width: 27px; height: 27px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex; align-items: center; justify-content: center;
+        margin-top: 1px;
+      }
+      .opt:not(:disabled):hover { border-color: var(--accent); }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .opt.is-correct {
+        border-color: var(--good-line);
+        background: var(--good-bg);
+      }
+      .opt.is-correct .letter { background: var(--good); color: #fff; }
+      .opt.is-wrong {
+        border-color: var(--bad-line);
+        background: var(--bad-bg);
+      }
+      .opt.is-wrong .letter { background: var(--bad); color: #fff; }
+      .opt.is-dim { opacity: 0.62; }
+      .feedback {
+        margin-top: 13px;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+      }
+      .feedback.ok { background: var(--good-bg); }
+      .feedback.no { background: var(--bad-bg); }
+      .feedback .verdict { font-weight: 700; display: block; margin-bottom: 4px; }
+      .feedback.ok .verdict { color: var(--good); }
+      .feedback.no .verdict { color: var(--bad); }
+      .feedback p { margin: 0; }
+      .feedback .exp-label { font-weight: 700; }
+
+      .result {
+        border: 2px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 16px;
+        padding: 22px 20px;
+        margin: 20px 0 6px;
+        text-align: center;
+      }
+      .result .score {
+        font-family: "Sora", sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--accent-strong);
+      }
+      .result p { margin: 6px 0 0; }
+      .result .actions { justify-content: center; }
+      .hidden { display: none !important; }
+      footer.note {
+        margin-top: 34px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <h1>Sistemas Interactivos: <span class="hl">estudio y test</span></h1>
+        <p>Primero lee el resumen del tema y luego practica con su test. Son 10 temas de p5.js, cada uno con su resumen completo y 10 preguntas con explicación.</p>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Secciones principales">
+        <button class="tab-btn" id="tab-estudio" role="tab" aria-selected="true" aria-controls="view-estudio">
+          Estudio
+          <span class="tab-sub">Los 10 resúmenes, tema por tema</span>
+        </button>
+        <button class="tab-btn" id="tab-test" role="tab" aria-selected="false" aria-controls="view-test">
+          Test
+          <span class="tab-sub">Un test de 10 preguntas por tema</span>
+        </button>
+      </nav>
+
+      <!-- ============ VISTA ESTUDIO ============ -->
+      <section id="view-estudio" role="tabpanel" aria-labelledby="tab-estudio">
+        <div class="layout">
+          <div class="side">
+            <p class="side-title">Temas de estudio</p>
+            <div class="tema-nav" id="study-nav"></div>
+          </div>
+          <article class="panel" id="study-panel">
+            <p class="tema-kicker" id="study-kicker"></p>
+            <h2 class="tema-title" id="study-title"></h2>
+            <div class="listen-stack">
+              <div class="listen-box">
+                <p class="listen-title">Escuchar como podcast</p>
+                <p class="listen-sub" id="podcast-sub">Audio grabado del resumen de este tema.</p>
+                <audio id="podcast-audio" controls preload="metadata" aria-label="Audio grabado del tema actual"></audio>
+                <p class="listen-note">Es la narración grabada del resumen, sin los bloques de código. Puedes pausarla y seguir cuando quieras.</p>
+              </div>
+              <div class="listen-box">
+                <p class="listen-title">Lector de voz</p>
+                <p class="reader-status" id="reader-status" aria-live="polite">Listo para leer este tema en voz alta.</p>
+                <div class="reader-controls">
+                  <button class="btn" id="reader-play" type="button">Escuchar tema</button>
+                  <button class="btn ghost" id="reader-pause" type="button" disabled>Pausar</button>
+                  <button class="btn ghost" id="reader-stop" type="button" disabled>Detener</button>
+                  <label class="speed-label" for="reader-speed">Velocidad
+                    <select id="reader-speed">
+                      <option value="0.75">0.75x</option>
+                      <option value="1" selected>1x</option>
+                      <option value="1.25">1.25x</option>
+                      <option value="1.5">1.5x</option>
+                      <option value="2">2x</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="bar reader-bar" role="progressbar" aria-label="Avance de la lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reader-bar">
+                  <div id="reader-progress" style="width: 0%"></div>
+                </div>
+                <p class="listen-note">Lee solo la explicación del resumen y se salta el código, usando la voz de tu dispositivo. Si hay una voz en español disponible, la usa.</p>
+              </div>
+            </div>
+            <div class="md" id="study-body"></div>
+            <div class="actions">
+              <button class="btn" id="study-to-test" type="button">Hacer el test de este tema</button>
+            </div>
+            <div class="pager">
+              <button class="btn ghost" id="study-prev" type="button">Tema anterior</button>
+              <button class="btn ghost" id="study-next" type="button">Tema siguiente</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ VISTA TEST ============ -->
+      <section id="view-test" role="tabpanel" aria-labelledby="tab-test" class="hidden">
+        <div class="global-progress" id="global-progress"></div>
+        <div class="layout">
+          <div class="side">
+            <p class="side-title">Elige un tema</p>
+            <div class="tema-nav" id="test-nav"></div>
+          </div>
+          <div>
+            <div class="quiz-head" id="quiz-head"></div>
+            <div id="quiz-list"></div>
+            <div id="quiz-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="note">Material de estudio de la materia Sistemas Interactivos (UNIR México), armado a partir de los PDFs de Temas.</footer>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        var studyData = {"intro":"Materia: Sistemas Interactivos (UNIR México). Resúmenes de los 10 temas a partir de los PDFs de Temas. Cada resumen explica el tema completo y cubre, dentro del desarrollo, los conceptos que evalúa el test del final de cada PDF.","temas":[{"tema":1,"titulo":"Tema 1. Programación creativa","md":"## De qué trata\nEste tema presenta la programación como herramienta para diseñar y crear arte, repasando el origen de los ordenadores, el pensamiento algorítmico, los lenguajes y los entornos creativos.\n\n## Desarrollo\n\n### Breve historia de la computación\n\nAunque hay antecedentes como calculadoras y autómatas, el ordenador actual aparece en el siglo XX. En los años cuarenta se construye ENIAC, la primera computadora electrónica de uso general. Frente a máquinas anteriores, pensadas para una sola tarea, ENIAC podía reprogramarse para trabajos distintos, aunque hacerlo implicaba recablearla por completo.\n\nPoco después, la SSEM de Manchester aportó guardar los programas en la memoria. En los cincuenta llega LEO I, orientada al uso comercial, y surgen los primeros lenguajes de alto nivel. En los sesenta nace BASIC, y en 1968 Engelbart muestra el ratón, la videoconferencia y los hipervínculos. En los setenta el microprocesador abarata los componentes y lleva el ordenador a casa. Los ochenta son la época del ordenador personal, los noventa los de Internet, y los años dos mil los de los teléfonos inteligentes y la web social.\n\n### Pensamiento algorítmico\n\nAl usar un ordenador damos una entrada, un input, y esperamos una salida, un output. El camino entre ambas es un algoritmo: un conjunto de instrucciones definidas, ordenadas y finitas para resolver un problema, hacer un cálculo o procesar datos.\n\nEl paso de Fahrenheit a Celsius lo ilustra bien: primero se restan 32, después se multiplica por cinco y por último se divide entre nueve. Respetando ese orden, cualquier entrada produce siempre la salida correcta. Los algoritmos también se representan de forma visual, como un árbol de decisiones, donde cada pregunta abre ramas según la respuesta.\n\nLos algoritmos están en todas partes de la vida digital. Están en la plataforma de streaming que recomienda la siguiente serie, en una aplicación de citas que selecciona perfiles, en una aplicación de mapas que calcula una ruta y en la calculadora del teléfono. Son contextos distintos, pero todos funcionan con algoritmos.\n\nLa complejidad crece cuando hay muchas variables. Buscar la mejor ruta obliga a decidir si mejor significa más corta o más rápida, el medio de transporte y el tráfico. La ventaja del ordenador es que realiza muchísimas operaciones con gran rapidez. Por eso entender bien el problema antes de codificar es fundamental: escribir el código es solo una parte de un proceso que incluye investigar, planificar, probar y refinar.\n\n### Lenguajes de programación\n\nEl procesador está formado por millones de transistores que funcionan como interruptores, solo pueden estar encendidos o apagados. Su lógica es, por tanto, binaria, trabaja únicamente con unos y ceros, y combinando esos valores se representa todo lo demás. Al principio se programaba directamente en ese lenguaje máquina.\n\nHoy escribimos en lenguajes más naturales que luego se traducen para la máquina. La primera distinción es entre lenguajes de bajo nivel, pegados a cada máquina, y lenguajes de alto nivel, más alejados del hardware.\n\nLa segunda distinción depende de cómo se traduce. En un lenguaje compilado, como C, C++ o Swift, todo el programa se convierte a lenguaje máquina en un paso previo, la compilación, antes de ejecutarse. Por esa preparación, un compilado suele ser más rápido en su ejecución y estar más optimizado que un interpretado, aunque suele ser más complejo de programar.\n\nEn un lenguaje interpretado la traducción a lenguaje máquina se realiza a medida que se ejecuta el programa, en el momento. Eso facilita el trabajo de quien programa, a cambio de un rendimiento menor. JavaScript, Python y Ruby son interpretados. JavaScript es, en concreto, un lenguaje interpretado, no compilado, ni de bajo nivel, ni un entorno gráfico. Java y C# son casos intermedios, porque primero pasan a un lenguaje intermedio que después se interpreta.\n\nOtro punto clave es que los principios básicos de la programación son transferibles entre distintos lenguajes. No dependen del lenguaje, ni del editor, ni de la tarea. Al cambiar de lenguaje solo cambia la sintaxis. Por eso JavaScript, lenguaje por excelencia de la web, también puede usarse para un videojuego, y Python puede servir para una web.\n\n### Lenguajes y entornos para la programación creativa\n\nProcessing fue uno de los primeros proyectos pensados para acercar la programación a artistas y diseñadores, y está basado en Java. P5.js pertenece a esa familia: es un proyecto apoyado por la Fundación Processing y es una librería de JavaScript pensada para la web, por lo que no hace falta instalar nada para empezar. OpenFrameworks y Cinder están implementados en C++, con gran rendimiento a costa de mayor complejidad.\n\nLos entornos gráficos de programación se definen porque sustituyen el código escrito por elementos visuales que se colocan y se conectan entre sí para construir el programa. No basta con que una herramienta tenga una interfaz gráfica. Además, muchos también permiten escribir código cuando se necesita un control más fino. Ejemplos son Max-MSP, centrado en el sonido, Pure Data, su alternativa de código abierto, VVVV y TouchDesigner.\n\nPara salir de la pantalla existen Arduino, que facilita conectar sensores y motores, y Raspberry Pi, un ordenador completo y barato. Los motores de videojuegos como Unity y Unreal Engine permiten crear experiencias interactivas en tiempo real, útiles también para realidad virtual o aumentada.\n\n### Aplicaciones en diseño y arte\n\nEn diseño generativo, un sistema de reglas produce variaciones: así se generó una identidad del Media Lab del MIT con combinaciones distintas para cada miembro, y la de Visit Nordkyn, cuyo símbolo cambia según el viento y la temperatura reales. En arte digital, Refik Anadol visualiza datos de actividad cerebral.\n\n## Para dominar antes del test\n\n- Siglo y rasgos de la primera computadora electrónica de uso general.\n- Definición de algoritmo y su presencia en streaming, citas y mapas.\n- Lógica binaria y diferencia entre bajo y alto nivel.\n- Compilado frente a interpretado, velocidad y caso de JavaScript.\n- Transferibilidad de los principios básicos entre lenguajes.\n- Relación de P5.js con la Fundación Processing y con JavaScript.\n- Qué sustituye un entorno gráfico de programación."},{"tema":2,"titulo":"Tema 2. Primeros pasos. Formas y colores","md":"## De qué trata\nEste tema crea los primeros programas en P5.js con OpenProcessing: estructura de un sketch, coordenadas, formas básicas, propiedades, color y formas personalizadas.\n\n## Desarrollo\n\n### OpenProcessing y la referencia\n\nOpenProcessing es un editor en línea de P5.js. No hay que descargar ni configurar software, se programa desde el navegador. Su área de trabajo se divide en editor de código, visor donde se ve el resultado, botones para ejecutar y detener, y una barra lateral para ajustar el espacio y consultar la referencia. La referencia oficial explica cada método con sus parámetros y ejemplos que se pueden copiar y probar.\n\n### Estructura: setup y draw\n\nTodo programa se organiza en dos funciones:\n\n```js\nfunction setup() {\n  createCanvas(400, 400);\n}\n\nfunction draw() {\n  background(200);\n  ellipse(200, 200, 50, 50);\n}\n```\n\nLa función setup() se ejecuta una única vez, al inicio. Su papel es establecer el estado inicial, por ejemplo crear el lienzo. No se ejecuta en bucle ni después de draw().\n\nLa función draw() se ejecuta continuamente en bucle, por defecto a sesenta frames por segundo, y dentro va todo lo que dibuja. Esa repetición es la base de la animación.\n\nLas funciones se definen con function, el nombre, paréntesis y llaves. Conviene indentar el código interior para ver dónde empieza y termina cada función, y cerrar cada instrucción con punto y coma, opcional en JavaScript pero recomendable.\n\n### Coordenadas y formas básicas\n\nEl lienzo se crea con createCanvas(ancho, alto), normalmente dentro de setup(). Así, createCanvas(400, 200) produce un lienzo de 400 píxeles de ancho por 200 de alto.\n\nEl origen de coordenadas está en la esquina superior izquierda, el punto (0, 0). La x mide la distancia desde el borde izquierdo y la y desde el borde superior, por lo que la y crece hacia abajo. En un lienzo de 400 por 400 el centro es (200, 200).\n\nCada forma pide los parámetros que la definen: una línea, las coordenadas de sus dos extremos; un rectángulo, su esquina superior izquierda, ancho y alto; una elipse, su posición, ancho y alto:\n\n```js\nline(20, 20, 180, 20);\nrect(100, 100, 100, 50);\nellipse(200, 200, 100, 100);\n```\n\nLas formas incluidas en P5.js son, entre otras, point(), line(), rect(), ellipse(), triangle(), quad() y arc(). No existe un método llamado pentagon(): un pentágono se construye como forma personalizada con vértices.\n\n### Comentarios\n\nLos comentarios son texto que el programa ignora al ejecutarse. Sirven para documentar el código y para desactivar temporalmente una instrucción sin borrarla.\n\nEl comentario de una sola línea empieza con dos barras, //, y afecta solo a esa línea. Esa doble barra es su marca frente a escrituras con una sola barra o con asteriscos sueltos:\n\n```js\n// Dibujamos una elipse en el centro\nellipse(250, 250, 100, 100);\n```\n\nEl comentario de varias líneas se encierra entre /* y */ y abarca todo el texto que quede dentro.\n\n### Orden de ejecución y de dibujo\n\nDentro de cada función las instrucciones se ejecutan de arriba hacia abajo. Eso afecta al dibujo, porque lo que se escribe después se pinta encima de lo anterior. Si primero va un rectángulo y luego una elipse, la elipse queda por encima. Un sketch funciona como una pintura al óleo, cada capa tapa en parte a las anteriores.\n\n### Propiedades de las formas\n\nPor defecto el trazo mide 1 píxel. Para definir su grosor se usa strokeWeight() con el valor en píxeles, y con noStroke() se elimina el trazo. No hay que confundirlo: stroke() da color al trazo y fill() al relleno, ninguno define el grosor, y no existe para eso un strokeWidth().\n\n```js\nstrokeWeight(5);\nrect(50, 50, 100, 100);\n```\n\nTambién se ajustan las uniones con strokeJoin() y el remate con strokeCap(). Los modos de dibujo, con rectMode() y ellipseMode(), cambian cómo se interpretan las coordenadas, desde el centro o desde una esquina. Una propiedad definida afecta a todas las formas siguientes, hasta que se vuelva a cambiar, y si es permanente puede ponerse en setup().\n\n### Color: grises, RGB y transparencia\n\nEl relleno se cambia con fill(), el color del trazo con stroke() y el fondo con background(), que suele ponerse al principio de draw() para limpiar el lienzo en cada vuelta del bucle.\n\nCon un solo número entre 0 y 255 se trabaja en escala de grises: el cero equivale a negro, el 255 a blanco y los intermedios son grises. Así, background(200) pinta un gris claro.\n\nCon tres números se trabaja en modo RGB: rojo, verde y azul, cada uno entre 0 y 255. Leyendo esos canales se deduce el color. fill(255, 0, 0) da rojo puro, solo está activo el canal rojo, y fill(255, 0, 255) da magenta, porque combina rojo y azul al máximo sin verde.\n\nEl rojo también se puede expresar por su nombre en inglés, fill(\"red\"), o por su código hexadecimal, fill(\"#FF0000\"). Las tres escrituras son formas correctas de pedir el mismo relleno rojo. P5.js permite además el modo HSB, tono, saturación y brillo, con colorMode().\n\nLa transparencia se añade con un cuarto parámetro en fill() y en stroke(). Ese cuarto valor es la transparencia o alfa, de 0, transparente, a 255, opaco. En fill(255, 0, 255, 128) el 128 no es brillo, saturación ni tono, es una transparencia cercana a la mitad. Como draw() se repite, una forma semitransparente se acumula sobre sí misma si no se repinta el fondo en cada vuelta.\n\n### Formas personalizadas\n\nCualquier figura se crea definiendo sus vértices: se abre con beginShape(), se marca cada vértice con vertex(x, y) y se cierra con endShape():\n\n```js\nbeginShape();\nvertex(200, 120);\nvertex(260, 200);\nvertex(220, 280);\nvertex(180, 280);\nvertex(140, 200);\nendShape(CLOSE);\n```\n\n## Para dominar antes del test\n\n- Diferencia entre setup() y draw(), ejecuciones y velocidad del bucle.\n- Escritura exacta del comentario de una línea y del de varias.\n- Origen de coordenadas y sentido de los ejes.\n- Formas incluidas en P5.js y figuras que se construyen con vértices.\n- Maneras equivalentes de definir un color, incluido el rojo.\n- Escala de grises, valor cero y lectura de un RGB por sus canales.\n- Cuarto parámetro en fill() y método del grosor del trazo."},{"tema":3,"titulo":"Tema 3. Variables y funciones","md":"Este tema presenta dos herramientas básicas en p5.js: las variables, para guardar y reutilizar valores, y las funciones, para agrupar y reutilizar código.\n\n## Variables: reutilizar valores\n\nUna variable es un espacio en la memoria donde guardamos un valor con un nombre, y ese valor puede cambiar. Si tres círculos comparten tamaño, basta guardarlo una vez:\n\n```js\nlet size = 75;\nellipse(100, 100, size, size);\nellipse(200, 100, size, size);\n```\n\nSi quiero círculos más grandes, cambio solo el 75, en lugar de seis valores sueltos.\n\nEn JavaScript y p5.js una variable se puede crear con let y también con var, la forma anterior a 2015. Ambas son válidas hoy y para este curso funcionan de forma parecida. Existe además const para valores fijos.\n\nCrear una variable tiene dos pasos. Declarar es reservar el espacio y darle nombre, y asignar es darle un valor con el signo igual. En una línea, \"let x = 10;\" hace las dos cosas a la vez. También puedo separarlas:\n\n```js\nlet size;   // solo declaro\nsize = 75;  // asigno después\n```\n\nLos nombres deben ser únicos e informativos: \"circleSize\" explica más que \"s\".\n\nEl alcance o scope decide desde dónde se puede usar. Una variable declarada dentro de setup solo existe ahí: usarla en draw dará error. Para compartirla entre setup y draw hay que declararla fuera de ambas. Esa es una variable global.\n\n## Variables del sistema\n\np5.js trae variables ya creadas. Las más usadas son width y height, ancho y alto actuales del canvas. Una línea de (0, 0) a (width, height) siempre cruzará el lienzo completo, aunque cambie createCanvas. Otra es PI, útil para dibujar arcos con arc.\n\n## Operaciones básicas y orden de cálculo\n\nPuedo sumar con +, restar con -, multiplicar con *, dividir con / y usar el módulo con %, que devuelve el resto de una división: 20 % 5 vale 0 y 20 % 6 vale 2.\n\nEl signo igual no significa igualdad ni comparación, significa asignación: guarda lo de la derecha en la variable de la izquierda. Comparar será otra operación.\n\nLas operaciones siguen el orden aritmético normal: primero multiplicación y división, después suma y resta, salvo que haya paréntesis. Por eso \"let x = 5 + 2 * 5;\" vale 15, no 35: primero va 2 * 5, que es 10, y luego se suma 5. En cambio \"(5 + 2) * 5\" sí daría 35.\n\nHay atajos para actualizar una variable desde su propio valor:\n\n```js\nx = x + 5;  // forma larga\nx += 5;     // abreviada, también existen -=, *= y /=\nx = x + 1;  // sumar uno tiene atajo propio\nx++;        // equivale a x = x + 1 y a x += 1\nx--;        // equivale a x = x - 1 y a x -= 1\n```\n\nPara restar uno el atajo es x--, sin números añadidos.\n\n## La consola para depurar\n\nLa consola es una ventana de texto donde imprimo valores con console.log(). Sirve para depurar: comprobar qué vale una variable y localizar errores. Puedo unir texto entre comillas y valores con +:\n\n```js\nconsole.log(\"El tamaño vale: \" + size);\n```\n\n## Funciones\n\nUna función es un bloque de código con nombre que se ejecuta solo cuando la llamo. p5.js trae createCanvas, ellipse o fill, pero puedo crear las mías, por ejemplo para dibujar un ojo combinando varias elipses.\n\nDefinir una función es escribir su estructura una vez. Invocarla es llamarla por su nombre para que se ejecute. Defino una vez e invoco todas las veces que quiera.\n\n```js\nfunction miFuncion() {\n  // código de la función\n}\nmiFuncion(); // esto es invocarla\n```\n\nAl llegar a la llamada, el programa salta al cuerpo, ejecuta lo que hay entre llaves y continúa por la línea siguiente. Así, \"changeStyle(10, 100);\" no crea ninguna función, la está invocando.\n\n## Funciones con parámetros\n\nUna función sin parámetros siempre hace lo mismo. Para hacerla útil le añado parámetros, variables que recibe entre paréntesis al definirla y que uso dentro de su cuerpo:\n\n```js\nfunction changeStyle(grosor, colorFondo) {\n  strokeWeight(grosor);\n  fill(colorFondo);\n}\nchangeStyle(10, 255);\n```\n\nAl invocar, cada valor ocupa el lugar de su parámetro en orden. Aplicado al ojo, puedo pasarle posición, tamaño y color, y dibujar muchos ojos distintos con una línea por ojo. Los dibujos se superponen en orden de ejecución, como capas de pintura.\n\n## Funciones con valores de retorno\n\nOtras funciones calculan y devuelven un resultado. Para eso se usa return, que debe ir en la última línea del cuerpo, antes de cerrar la llave, precediendo al valor devuelto. No va en la primera línea, ni en la llamada, ni entre los parámetros.\n\n```js\nfunction celsiusToFahrenheit(grados) {\n  let resultado = grados * 9 / 5 + 32;\n  return resultado;\n}\nlet temp = celsiusToFahrenheit(20);\n```\n\nEl valor devuelto puedo guardarlo en una variable o pasarlo a otra función.\n\n## Refactorizar\n\nRefactorizar es revisar el código que ya funciona y mejorarlo sin cambiar lo que hace. Con una diana: guardar en variables el centro y el tamaño para que los círculos interiores sean proporcionales, meter el dibujo en una función y añadirle parámetros para dibujarla donde quiera y del tamaño que quiera.\n\nEn conjunto, variables y funciones hacen el código más flexible, porque un cambio se hace en un solo sitio, menos propenso a errores y más fácil de corregir, y más modular, porque se organiza en piezas reutilizables.\n\n## Para dominar antes del test\n\n- Declarar, asignar y hacer ambas cosas en una línea. Validez de let y var.\n- \"=\" como asignación, no como igualdad.\n- Orden de operaciones y efecto de los paréntesis.\n- Abreviaturas +=, -=, *=, /= y casos especiales ++ y --.\n- Alcance local frente a global. Variables width, height y PI.\n- Diferencia entre definir e invocar una función.\n- Función con parámetros y posición del return.\n- Aportes de refactorizar: flexibilidad, menos errores y modularidad."},{"tema":4,"titulo":"Tema 4. Bucles y aleatoriedad","md":"Combina repetir código automáticamente con bucles for y añadir variación con valores aleatorios. Con la repetición surgen patrones y con la aleatoriedad se vuelven más orgánicos.\n\n## Iteración\n\nDibujar veinte círculos escribiendo veinte veces circle, cambiando solo la x, es lento y propenso a errores. La iteración lo resuelve: digo una sola vez qué repetir y cuántas veces, y el ordenador lo ejecuta en microsegundos.\n\n## El bucle for y sus tres partes\n\nLa estructura de un for siempre es la misma:\n\n```js\nfor (estado inicial; test; actualización) {\n  // cuerpo: el código que se repite\n}\n```\n\nEl estado inicial declara y asigna el valor de partida de una contadora, normalmente i por índice, por ejemplo \"let i = 0;\". El test es la condición que se comprueba antes de cada vuelta: si es verdadera, el cuerpo se ejecuta; si es falsa, el bucle termina. La actualización modifica la contadora al final de cada vuelta, por ejemplo i++, que suma uno. El cuerpo es lo que hay entre llaves, distinto de las tres partes anteriores.\n\nEn el test se usan operadores de comparación: menor que, mayor que, menor o igual que y mayor o igual que. Cambiar menor que por menor o igual que cambia el total de vueltas. El recorrido es: valor inicial, comprobar, ejecutar, actualizar y volver a comprobar.\n\n```js\nfor (let i = 0; i < 5; i++) {\n  console.log(\"i vale: \" + i);\n}\n```\n\ni empieza en 0 y el test pide que sea menor que 5. Se ejecuta con 0, 1, 2, 3 y 4. Cuando i vale 5, la condición es falsa y se detiene. Son cinco ejecuciones, no seis.\n\nPara contar vueltas, enumero los valores que cumplen el test. Si empiezo en 0, avanzo de uno en uno y el test es menor o igual que 9, los valores van del 0 al 9: diez vueltas. Si avanzo de veinte en veinte, la lista es más corta. Y si el test ya es falso al inicio, por ejemplo empezar en 10 pidiendo ser menor que 5, el bucle no se ejecuta ni una vez, porque la comprobación es previa.\n\nLa actualización no tiene que ser de uno en uno:\n\n```js\nfor (let i = 0; i <= width; i += 20) {\n  circle(i, height * 0.5, 15);\n}\n```\n\ni vale 0, 20, 40 y así hasta el ancho del canvas, y sirve como posición horizontal. El límite también puede guardarse en una variable, como limit.\n\n## Bucles anidados\n\nUn bucle dentro de otro pasa de una fila a una rejilla: el externo controla un eje y el interno el otro:\n\n```js\nlet separation = 50;\nfor (let i = 0; i <= width; i += separation) {\n  for (let j = 0; j <= height; j += separation) {\n    circle(i, j, separation * 0.5);\n  }\n}\n```\n\nUso i para la x y j para la y. El interno se completa entero en cada vuelta del externo. Con i en 0, j recorre toda la columna: (0, 0), (0, 50), (0, 100), hasta superar height. Solo entonces i avanza a 50 y j vuelve a 0.\n\nEl total de elementos se calcula multiplicando las vueltas del externo por las del interno. Si el externo se ejecuta cuatro veces y el interno cinco por vuelta, se dibujan veinte círculos, porque cada combinación de i con j produce uno. Dentro también puedo llamar a una función propia, pasándole i y j como posición.\n\n## Aleatoriedad con random\n\nrandom genera valores al azar y devuelve uno distinto en cada llamada. Tiene tres formas:\n\n```js\nrandom();         // entre 0 y 1\nrandom(255);      // entre 0 y 255\nrandom(100, 200); // entre 100 y 200\n```\n\nSin parámetros, random devuelve valores entre 0 y 1: no solo 0 o solo 1, ni da error. Con un solo parámetro, como random(100), devuelve entre 0 y ese parámetro. Y siempre devuelve decimales, no enteros, aunque los límites sean enteros.\n\nComo draw se repite a 60 fotogramas por segundo, un random dentro de draw parpadea. frameRate baja esa velocidad si le paso, por ejemplo, 2, y noLoop, sin parámetros, hace que draw se ejecute una sola vez.\n\n## Decimales a enteros\n\nCuando necesito un entero a partir del decimal de random, uso una de estas funciones. Con 12.8:\n\n- int se queda con la parte entera y descarta los decimales: da 12.\n- floor redondea siempre hacia abajo: da 12.\n- ceil redondea siempre hacia arriba: da 13.\n- round redondea al entero más cercano: da 13.\n\nCon 12.2, round daría 12 y ceil seguiría dando 13. int y floor coinciden en positivos.\n\n## Combinar bucles y aleatoriedad\n\nLa combinación más productiva es random dentro de un bucle: el bucle aporta estructura y random una variación en cada elemento. En la rejilla, cada círculo puede tener un diámetro aleatorio entre 10 y la separación, para que no se solapen:\n\n```js\nlet d = random(10, separation);\ncircle(i, j, d);\n```\n\nTambién puedo variar el color. Tres random de 0 a 255 dan colores muy dispares. Con colorMode en modo HSB, donde el tono va de 0 a 360 y la saturación y el brillo de 0 a 100, fijo un tono y varío poco el brillo y la saturación, manteniendo una familia coherente, como las nubes, parecidas pero nunca idénticas.\n\n## Para dominar antes del test\n\n- Las tres partes del for: estado inicial, test y actualización, y qué es el cuerpo.\n- Contar vueltas enumerando los valores que cumplen el test, incluido el caso de cero vueltas.\n- Efecto del incremento y de menor que frente a menor o igual que.\n- Bucles anidados: total de elementos como multiplicación de ambas vueltas.\n- Formas de random sin parámetros, con uno y con dos. Siempre devuelve decimales.\n- Diferencia entre int, floor, ceil y round en un mismo decimal.\n- frameRate y noLoop en sketches aleatorios.\n- Variación del color con colorMode HSB."},{"tema":5,"titulo":"Tema 5. Condicionales","md":"## De qué trata\n\nEste tema enseña a controlar el flujo en p5.js: que ciertas líneas se ejecuten solo si se cumple una condición. Con esa idea se construyen decisiones, temporizadores y patrones que cambian con el tiempo o con la probabilidad.\n\n## Desarrollo\n\n### Lógica condicional y variables booleanas\n\nSi las vidas de un personaje llegan a cero, el juego termina. Si una aplicación del clima detecta lluvia, dibuja nubes y lluvia en lugar de un sol.\n\nPara situaciones binarias, vivo o muerto, JavaScript usa variables booleanas, que solo pueden valer `true` o `false`. Por ejemplo, `let vivo = true;` y `let vidas = 5;` guardan el estado. Si se cumple que `vidas <= 0`, se asigna `vivo = false`. Las condiciones se forman con operadores de comparación como `==`, `<`, `>`, `<=` y `>=`. Es clave distinguirlos: `>` y `<` excluyen la igualdad, mientras que `>=` y `<=` sí la incluyen. Por eso 5 es mayor o igual que 5, pero no es mayor que 5.\n\n### if, else y else if\n\nLa estructura básica es `if`: palabra `if`, condición entre paréntesis y código entre llaves. Si la condición es `true`, el bloque se ejecuta. Si es `false`, se salta y el programa sigue después. Para indicar qué ocurre cuando no se cumple se añade `else`:\n\n```js\nif (value == 0) {\n  fill(255, 0, 0);\n} else {\n  fill(0, 0, 255);\n}\ncircle(100, 100, 50);\n```\n\nEl color final depende de recorrer el código en orden: el `fill()` que realmente se ejecuta antes de dibujar es el que manda. Rojo es `fill(255, 0, 0)`, verde es `fill(0, 255, 0)`, azul es `fill(0, 0, 255)`, blanco es `fill(255)` y negro es `fill(0)`.\n\nCon varias opciones se encadena `else if`: solo entra el primer bloque verdadero y, si ninguno se cumple, el `else` final.\n\n### Operadores lógicos: AND y OR\n\nUn operador lógico combina varias condiciones y devuelve un único `true` o `false`. El operador `&&`, AND lógico, solo devuelve `true` cuando las dos condiciones enlazadas son verdaderas. Si una falla, el resultado es `false`. El operador `||`, OR lógico, devuelve `true` cuando al menos una es verdadera, y solo es `false` cuando las dos son falsas.\n\nPara evaluar una expresión hay que resolver primero cada comparación y después aplicar el operador. Ejemplo: `5 >= 5` es `true` porque incluye la igualdad y `10 > 5` también, así que unidas con `&&` dan `true`. En cambio `5 > 5`, `5 < 5` y `10 < 5` son `false`, por lo que una combinación de solo términos falsos da `false` con `&&` y con `||`. Una mezcla con un término verdadero solo será verdadera con `||`.\n\n### switch, case, break y default\n\nCuando una misma variable puede tomar muchos valores, `switch` ordena mejor la elección que una cadena larga de `else if`. Se evalúa una expresión y se compara con cada `case`:\n\n```js\nswitch (option) {\n  case 0:\n    fill(255, 0, 0);\n    break;\n  case 1:\n    fill(0, 255, 0);\n    break;\n  default:\n    fill(0);\n    break;\n}\n```\n\nCada `case` ejecuta su código si coincide con el valor evaluado. El `break` es imprescindible, porque al llegar a él la ejecución sale del `switch`; sin él seguiría entrando en los casos siguientes. El caso especial `default` se ejecuta cuando ningún `case` coincide. En el ejemplo del tema, un número aleatorio entre 0 y 3 decide el color de un círculo, con `noLoop()` para que `draw()` se ejecute una sola vez.\n\n### Temporizadores: frameCount y millis()\n\n`frameCount` es una variable del sistema, como `width` o `height`. Almacena el número del frame actual. No almacena los frames por segundo. Por defecto p5.js intenta correr a 60 frames por segundo, ritmo ajustable con `frameRate()`.\n\n`millis()` es un método que devuelve los milisegundos transcurridos desde que se inició el sketch. No mide lo que tardó el último frame ni cuenta frames.\n\nCon `frameCount` el truco habitual usa el operador módulo `%`, que da el resto de una división. La condición `frameCount % 60 == 0` solo se cumple cuando `frameCount` es múltiplo de 60: en 60, 120, 180. A 60 fps eso equivale a una vez por segundo. La regla general es dividir el divisor entre 60 para obtener el periodo en segundos: `% 120` actúa cada 2 segundos y `% 72` cada 1,2 segundos.\n\nCon `millis()` se guarda el momento del último evento y se resta del tiempo actual. Si la diferencia supera 1000, ha pasado un segundo y se ejecuta la acción. Si el umbral fuera 2500, la acción se repetiría cada 2,5 segundos.\n\n### Bucles con condicionales y patrones\n\nCombinar un bucle `for` con un `if` dentro permite decidir figura por figura. En el patrón del tema, dos bucles anidados recorren una cuadrícula y, para cada posición, `random()` sin parámetros devuelve un decimal entre 0 y 1. Si ese valor es mayor que una probabilidad `prob`, se dibuja un círculo; si no, con un `else` se dibuja otra figura, como una línea diagonal. Con `prob = 0.5` es como lanzar una moneda. Si `prob` baja, salen más círculos; si sube, salen menos.\n\nPara contar cuántas figuras salen hay que contar primero las iteraciones totales, revisando inicio, condición y paso, y multiplicar filas por columnas. Después se aplica el condicional vuelta por vuelta: solo cuentan las iteraciones que entran en la rama que dibuja esa figura o ese color, según el dibujo esté dentro del `if` o del `else`. Encapsular el patrón en `drawPattern(prob)` y llamarla solo cuando `frameCount % 60 == 0` permite redibujarlo cada segundo con una probabilidad nueva.\n\n## Para dominar antes del test\n\n- Diferencia entre `>`, `<`, `>=` y `<=`, y evaluación con `&&` y `||`.\n- Qué bloque de `if`, `else` o `else if` entra y qué `fill()` queda activo.\n- `switch` con `case`, `break` y `default`.\n- Qué mide `frameCount` y qué devuelve `millis()`.\n- Periodos con módulo: divisor entre 60, umbral entre 1000.\n- Conteo de figuras en bucles anidados, vuelta por vuelta."},{"tema":6,"titulo":"Tema 6. Interacción","md":"## De qué trata\n\nEste tema convierte un sketch estático en uno que responde a la persona: sigue el ratón, reacciona a clics y teclas, y usa esas entradas para controlar tamaño, color, transparencia o el tipo de figura.\n\n## Desarrollo\n\n### Ejecución única frente a ejecución continua\n\n`setup()` se ejecuta una única vez al iniciar el sketch, y en ese momento `frameCount` vale 0. `draw()`, en cambio, se ejecuta continuamente, por defecto a sesenta frames por segundo salvo que se cambie con `frameRate()`, y cada vuelta suma uno a `frameCount`.\n\nPor eso la interacción necesita ejecución continua. Usar `noLoop()` detiene ese ciclo. Poner todo el código en `setup()` hace que solo se evalúe una vez. Y `frameRate(2)` da un seguimiento muy pobre, porque la entrada solo se registra dos veces por segundo.\n\n### Posición del ratón: mouseX, mouseY, pmouseX y pmouseY\n\n`mouseX` guarda la coordenada horizontal del ratón en el frame actual y `mouseY` guarda la coordenada vertical del ratón en el frame actual. Dibujar `ellipse(mouseX, mouseY, 50, 50)` hace que un círculo siga al cursor.\n\nLas variables con prefijo p guardan el frame anterior. `pmouseX` almacena la posición en x del ratón en el frame anterior y `pmouseY` la posición en y del frame anterior. Unir ambos puntos con `line(pmouseX, pmouseY, mouseX, mouseY)` crea una línea continua, útil como pincel.\n\nDónde va `background()` cambia el efecto: en `setup()` las figuras se acumulan y en `draw()` cada frame tapa lo anterior.\n\n### Clics: mouseIsPressed, mouseButton y dist()\n\n`mouseIsPressed` es una variable booleana del sistema que vale `true` mientras se pulsa cualquier botón del ratón y `false` cuando no se pulsa ninguno. Como es booleana, se puede escribir directamente `if (mouseIsPressed)`, que equivale a compararla con `true`. Con ella se cambia, por ejemplo, el tamaño de un círculo al hacer clic.\n\nPara saber qué botón se pulsó se usa `mouseButton`:\n\n```js\nif (mouseIsPressed) {\n  if (mouseButton == LEFT) { }\n  if (mouseButton == RIGHT) { }\n  if (mouseButton == CENTER) { }\n}\n```\n\nLas constantes son `LEFT`, `RIGHT` y `CENTER`, sin sufijos añadidos.\n\nPara detectar un clic en una zona, en un cuadrado se encadenan condiciones que delimitan los bordes en x y en y. En un círculo es más práctico `dist()`, que recibe las coordenadas de dos puntos y devuelve la distancia entre ellos. Si la distancia entre el ratón y el centro es menor que el radio, el ratón está dentro. El cálculo es la raíz cuadrada de la suma de los cuadrados de las diferencias: entre (100, 200) y (200, 200) la distancia es 100, y con diferencias de 300 y 400 el resultado es 500.\n\nOjo con la distinción: `mouseIsPressed` es variable, no función. La función de evento es `mousePressed()`, sin el Is: su código se ejecuta solo al presionar un botón, por ejemplo para invertir una booleana con `showCircle = !showCircle`.\n\n### El método map(): remapear rangos\n\nUn valor de entrada no siempre encaja con el rango que necesita un parámetro. `mouseX` en un canvas de 400 píxeles va de 0 a 399, pero la transparencia de `fill()` solo va de 0 a 255. `map()` convierte un valor de un rango a otro de forma proporcional:\n\n```js\nmap(input, inputMin, inputMax, outputMin, outputMax);\nlet alpha = map(mouseX, 0, width, 0, 255);\n```\n\nEl orden de los cinco argumentos es fijo: valor, mínimo y máximo de origen, y mínimo y máximo de destino. La fórmula aplica al rango de destino la misma proporción que el valor ocupa en el origen. Así, convertir 50 desde 0 a 100 hacia 0 a 200 da 100, y convertir el mínimo de origen da el mínimo de salida, 0. Lo mismo sirve para convertir una distancia en un tamaño.\n\n### Teclado: keyIsPressed, key, keyCode y eventos\n\n`keyIsPressed` es una variable booleana del sistema que indica si se está pulsando alguna tecla. No es una función de evento: es una variable que se consulta.\n\nPara diferenciar qué tecla se pulsó se usa `key`, que guarda el carácter de las teclas alfanuméricas. Se compara como texto: `key == \"a\"`, y con un OR se acepta también la mayúscula, `key == \"a\" || key == \"A\"`. También sirve para dígitos como `key == \"1\"` y para la barra espaciadora, `key == \" \"`.\n\nLas teclas especiales o no alfanuméricas no se identifican bien con `key`. Para ellas se usa `keyCode`, comparado con constantes como `UP_ARROW`, `DOWN_ARROW`, `LEFT_ARROW`, `RIGHT_ARROW`, `ESCAPE`, `ENTER`, `DELETE`, `ALT` y `CONTROL`.\n\nLas funciones de evento del teclado son callbacks que p5.js llama al ocurrir la acción: `keyPressed()` al presionar una tecla y `keyReleased()` al soltarla. Distinto es `keyIsDown()`, función de consulta para preguntar si una tecla concreta está bajada; no es un callback. Y `keyIsPressed` ni siquiera es función, es la variable booleana.\n\n### El patrón interactivo: integrar todo\n\nEl proyecto final integra todo por partes. Con dos bucles `for` anidados se recorre el canvas con una separación como `sep`. Para cada punto (i, j) se calcula con `dist()` su distancia al ratón y se pasa por `map()` para convertirla en un tamaño entre 0 y un máximo.\n\nEl cambio entre círculos y cuadrados se controla con una booleana como `drawCircle`, que se invierte dentro de `keyPressed()`, donde también se cambia el fondo guardado en una variable de tipo `color` como `bgColor`. Dentro de los bucles, un condicional dibuja círculos si el booleano es verdadero y cuadrados si es falso.\n\n## Para dominar antes del test\n\n- Qué guarda cada variable, en el frame actual y en el anterior: `mouseX`, `mouseY`, `pmouseX`, `pmouseY`.\n- Variable frente a función: `mouseIsPressed` y `keyIsPressed` son variables; `mousePressed()`, `keyPressed()` y `keyReleased()` son funciones de evento.\n- Botón izquierdo con `mouseButton`, y teclas especiales con `keyCode` frente a caracteres con `key`.\n- Fórmula y orden de argumentos de `map()`.\n- Cálculo de `dist()` con diferencias, cuadrados y raíz cuadrada.\n- Interacción real: `draw()` continuo, sin `noLoop()` y con el frame rate por defecto."},{"tema":7,"titulo":"Tema 7. Movimiento","md":"Este tema enseña a animar un sketch sin depender del ratón: una variable cambia en cada frame y ese valor modifica la posición, el tamaño o el color del dibujo.\n\n## Desarrollo\n\n### La base: una variable que avanza en cada frame\n\ndraw() se ejecuta unas 60 veces por segundo. Si creamos posX, la usamos para dibujar y luego la aumentamos, la forma se desplaza sola. posX++ equivale a posX = posX + 1.\n\n```js\nlet posX = 100;\nfunction draw() {\n  ellipse(posX, 200, 50, 50);\n  posX++;\n}\n```\n\nLa velocidad depende de cuánto sumamos por frame: sumar 1 es lento y sumar 5 es rápido. Conviene guardarla en una variable speed. La dirección depende del signo: sumar positivo mueve a la derecha en x, y restar, o sumar negativo, a la izquierda. Da igual posX -= speed que posX += -speed.\n\nEn dos dimensiones se usa una variable por eje, posX y posY, cada una con su velocidad. Si ambas valen lo mismo, el movimiento es una diagonal de 45 grados. Si no, cambia la pendiente.\n\n### Condiciones de borde\n\nSi nadie detiene la variable, la figura sale del canvas y desaparece. Con condicionales decidimos qué ocurre en los bordes.\n\nUna opción es reaparecer por el lado contrario: si un círculo supera el borde inferior, su posición y vuelve arriba. La elipse se dibuja desde su centro, así que para que salga por completo hay que contar la mitad de su tamaño.\n\nLa otra es rebotar: al detectar el borde se invierte el signo de la velocidad, speed = -speed, y la figura cambia de sentido. Arriba y abajo se unen con el operador lógico OR, escrito ||. Lo mismo se hace en horizontal con width y en vertical con height.\n\n```js\nif (posY >= height - size / 2 || posY <= 0 + size / 2) {\n  speedY = -speedY;\n}\nif (posX >= width - size / 2 || posX <= 0 + size / 2) {\n  speedX = -speedX;\n}\n```\n\nEstas comprobaciones se pueden agrupar en una función, checkBorders(). Al resetear una figura también cambian su tamaño, color y velocidad: así surge una lluvia de círculos distintos.\n\n### Movimiento ondulatorio: seno y coseno\n\nPara oscilaciones suaves se usan sin() y cos(). En el círculo unitario, de radio 1, ambas devuelven valores entre -1 y 1. El seno parte de 0, sube hasta 1, vuelve a 0, baja hasta -1 y regresa a 0 en una vuelta. El coseno parte de 1, baja hasta -1 a media vuelta y regresa a 1. Por eso sus gráficas son ondas periódicas, regulares y suaves, inconfundibles frente a una señal irregular. La del coseno es la misma onda que la del seno, desplazada, porque empieza en su máximo.\n\np5.js trabaja en radianes, no en grados, y los ángulos crecen en sentido horario, el de las agujas del reloj, porque el eje y crece hacia abajo. Una vuelta completa son 360 grados y equivale a 2π radianes. De ahí salen las demás equivalencias: media vuelta son 180 grados y π radianes, y un cuarto de vuelta son 90 grados y π/2 radianes, que en p5.js se escribe HALF_PI. Completar la vuelta deja la figura en la misma posición que el ángulo cero, aunque el valor recorrido sea 360 grados. También se deduce que el coseno de π vale -1, porque a media vuelta llega a su mínimo, y que el seno ahí vale 0.\n\nComo el resultado de sin() solo va de -1 a 1, se usa map() para llevarlo al rango que necesitamos.\n\n```js\nlet y = map(sin(angulo), -1, 1, 50, 350);\nellipse(200, y, 50, 50);\nangulo += 0.05;\n```\n\n### Movimiento circular y otros usos de la oscilación\n\nEl movimiento circular combina ambas funciones: cos() controla la posición x y sin() controla la posición y, alrededor de un centro y multiplicadas por un radio.\n\n```js\nlet x = centroX + cos(angulo) * radio;\nlet y = centroY + sin(angulo) * radio;\n```\n\nEsa misma lógica también anima el tamaño y el color, creando degradados.\n\n### Movimiento aleatorio: random(), paseo aleatorio y noise()\n\nUsar random() directamente como posición produce saltos imposibles de creer, porque cada frame entrega un valor independiente del anterior. random() sin argumentos devuelve un número entre 0 y 1. Con un argumento devuelve entre 0 y ese máximo, y con dos, entre el mínimo y el máximo indicados. Su gráfica en el tiempo se reconoce por ser una sucesión de picos sin continuidad.\n\nUna solución es el paseo aleatorio o random walk: en lugar de fijar la posición con random(), se parte de una posición y cada frame se le suma un desplazamiento pequeño y aleatorio, por ejemplo entre -2 y 2 píxeles por eje. Sigue impredecible, pero sin saltos bruscos.\n\nLa otra solución es noise(), que implementa el ruido Perlin, creado por Ken Perlin y muy usado en cine y videojuegos. noise() devuelve valores entre 0 y 1, el mismo rango que random() sin argumentos, pero con una diferencia decisiva: las entradas cercanas producen salidas cercanas. Su gráfica es irregular, como la de random(), pero continua y suave, sin dientes. Avanzar por esa curva con incrementos pequeños da un movimiento fluido. Con incrementos grandes, el resultado se parece cada vez más a random().\n\n```js\nlet x = map(noise(offX), 0, 1, 0, width);\nlet y = map(noise(offY), 0, 1, 0, height);\noffX += 0.01;\noffY += 0.01;\n```\n\nPara que x e y no repitan la misma secuencia hay que usar semillas distintas con noiseSeed() o puntos de partida separados en la misma curva. Con ruidos independientes también se animan tamaño y color.\n\n## Para dominar antes del test\n\n- Diferenciar por su gráfica onda periódica, señal aleatoria y ruido suave.\n- Rangos de sin() y cos(), de noise() y de random() sin argumentos.\n- Conversiones grados y radianes, y seno y coseno en ángulos notables.\n- Sentido de crecimiento de los ángulos en p5.js.\n- Rebote y reaparición por el borde contrario.\n- random() como posición, paseo aleatorio y curva de noise()."},{"tema":8,"titulo":"Tema 8. Multimedia","md":"Este tema enseña a incorporar recursos externos a un sketch de p5.js: texto, tipografías, imágenes y video, y a usarlos como materia prima creativa.\n\n## Desarrollo\n\n### Texto: dibujarlo y darle formato\n\nEl texto se dibuja con text(), indicando primero la cadena entre comillas y después las coordenadas x e y. La cadena puede guardarse antes en una variable y pasar esa variable como primer parámetro.\n\n```js\nlet texto = \"Lorem ipsum dolor sit amet\";\ntext(texto, 100, 200);\n```\n\nImporta mucho el punto de referencia. Por defecto, la coordenada de text() marca el extremo izquierdo de la línea base, la línea sobre la que se apoyan las letras. Ese punto queda abajo a la izquierda del bloque escrito, a diferencia de las imágenes, cuyo punto es la esquina de arriba. Por eso texto e imagen en las mismas coordenadas no se alinean igual.\n\ntextSize() fija el tamaño en píxeles. textAlign() fija la alineación con dos parámetros: el primero es horizontal y acepta LEFT, RIGHT o CENTER, y el segundo es vertical y acepta TOP, CENTER, BASELINE o BOTTOM. Para centrar en ambos ejes se combinan el centrado horizontal con el centrado vertical. También valen fill() y stroke().\n\n### Tipografías: del sistema, de la web y archivos propios\n\ntextFont() cambia la fuente con la que se dibuja el texto: se le pasa el nombre de la tipografía elegida. Hay que distinguirla de cargar un archivo, porque textFont() solo selecciona la fuente activa. textStyle() cambia el estilo y acepta NORMAL, ITALIC, BOLD y BOLDITALIC.\n\nSe puede usar cualquier fuente del sistema, pero quien visita el sketch en la web puede no tenerla. Por eso conviene usar fuentes seguras para la web, como Arial, Verdana, Helvetica, Georgia o Courier New.\n\nPara una fuente ajena al sistema hay dos caminos. Uno es enlazarla desde Google Fonts: se copia su enlace en el index.html del sketch, en modo HTML/CSS en OpenProcessing, y se activa con textFont(). El otro es subir el archivo, en formato .ttf o .otf, desde la pestaña Files. Ahí interviene loadFont(), que lo carga en una variable para pasarlo luego a textFont().\n\n### La asincronía y el papel de preload()\n\nCargar un archivo externo no es instantáneo. El navegador empieza la descarga y sigue ejecutando el código sin esperar. Eso es la asincronía, y puede hacer que dibujemos con un recurso que todavía no llegó.\n\nLa solución es preload(): todo lo cargado dentro debe terminar de descargarse antes de que se ejecuten setup() y draw(). Por eso el lugar preferible para cargar cualquier archivo externo es preload(), y no draw() ni una función creada por nosotros.\n\n### Imágenes: cargar, dibujar y transformar\n\nCargar y dibujar son pasos distintos, cada uno con su función. loadImage() carga la imagen, desde una URL o desde un archivo de la pestaña Files, y la guarda en una variable. image() la dibuja en el canvas, recibiendo la imagen y las coordenadas x e y.\n\n```js\nlet img;\nfunction preload() {\n  img = loadImage(\"https://picsum.photos/400.jpg\");\n}\nfunction draw() {\n  image(img, 0, 0);\n}\n```\n\nPor defecto la imagen se dibuja desde su esquina superior izquierda, el modo CORNER de imageMode(), y con su tamaño original. Con imageMode(CENTER) se dibuja desde su centro. Si a image() se le añaden dos parámetros más, se fijan ancho y alto de salida. Eso puede deformarla, así que para conservar las proporciones se multiplican img.width e img.height por el mismo factor.\n\np5.js acepta JPG, PNG, GIF y SVG, y los tres últimos admiten transparencia. tint() tiñe la imagen, incluso con transparencia por el canal alfa, y noTint() restaura su aspecto. filter() aplica efectos como GRAY, INVERT, BLUR o THRESHOLD a todo el canvas, no solo a la imagen, y algunos cuestan mucho cálculo. blendMode() cambia el modo de fusión del canvas, con BLEND por defecto y opciones como ADD, MULTIPLY o SCREEN.\n\n### Extraer el color de una imagen y crear con él\n\nUna imagen cargada no tiene por qué dibujarse. Con get() se obtiene su color en unas coordenadas concretas, pasándole x e y, sin necesidad de mostrarla.\n\n```js\nlet c = img.get(mouseX, mouseY);\nfill(c);\nellipse(200, 200, 80, 80);\n```\n\nCon get() y bucles for se puede pixelar una imagen: se recorre el canvas, se toma el color de cada punto y se dibuja un cuadrado con ese color. Con aleatoriedad se logra un efecto puntillista, con círculos del color de puntos al azar que poco a poco forman la imagen. Y con el ratón, un pincel que la revela al pasar.\n\n### Video y webcam\n\nUn video es una sucesión de imágenes, así que el proceso es casi idéntico. El archivo se sube a Files y se crea con createVideo() indicando su nombre. Como createVideo() genera además un elemento visible en la página, hay que ocultarlo con hide() si solo queremos verlo en el canvas. Después se dibuja con image(), igual que una foto.\n\n```js\nlet vid;\nfunction preload() {\n  vid = createVideo(\"myVideo.mp4\");\n}\nfunction setup() {\n  createCanvas(400, 400);\n  vid.hide();\n  vid.loop();\n}\nfunction draw() {\n  image(vid, 0, 0);\n}\n```\n\nDos funciones de reproducción no deben confundirse: play() reproduce el video una vez, mientras que loop() hace que al terminar vuelva a empezar, en bucle sin detenerse. Manipular video cuesta más cálculo que una imagen fija y puede bajar los frames.\n\nLa webcam es otra fuente de video. Se accede a ella con createCapture() pasándole la constante VIDEO. También lleva hide(), para que no se duplique fuera del canvas, pero no hace falta darle a reproducir, porque captura de forma continua. El navegador pedirá permiso por seguridad. Se dibuja con image() y admite las mismas técnicas que una imagen, como el puntillismo.\n\n## Para dominar antes del test\n\n- Dónde se cargan los archivos externos y qué resuelve ese lugar.\n- Diferencia entre cargar y dibujar una imagen.\n- Diferencia entre seleccionar una fuente y cargar su archivo.\n- Punto de referencia por defecto de imagen y de texto.\n- Valores de textAlign() para centrar en ambos ejes.\n- Función para leer el color de un punto de una imagen.\n- Reproducir un video una vez frente a reproducirlo en bucle.\n- Función y constante para la webcam, y por qué ocultarla."},{"tema":9,"titulo":"Tema 9. Objetos y arrays","md":"Este tema completa las bases de p5.js con dos herramientas: los objetos, que agrupan valores y comportamientos, y los arrays, que guardan listas bajo un solo nombre.\n\n## Desarrollo\n\n### Pensar en objetos\n\nCuando un sketch crece, repetir variables y funciones sueltas para cada elemento se vuelve difícil de mantener. La programación orientada a objetos divide el programa en piezas pequeñas y reutilizables que combinan datos y acciones relacionadas.\n\nEn este vocabulario, las variables vinculadas a una clase se llaman propiedades y las funciones vinculadas a una clase se llaman métodos. Una propiedad almacena un valor como cualquier variable y un método actúa como cualquier función. Lo que cambia es la organización.\n\nPiensa en una flor. Sus datos podrían ser posición, tamaño y número de pétalos. Sus comportamientos podrían ser crecer y dibujarse. Definida esa combinación una vez, puedes crear muchas flores sin reescribir el código.\n\n### Clases, constructor y objetos\n\nLa clase es la plantilla y el objeto es cada ejemplar concreto creado a partir de ella. La clase Flower define qué tendrá cualquier flor, pero no es una flor en particular. Cada flor creada con esa plantilla sí es un objeto, con sus propios valores.\n\nLa clase se escribe con class y su nombre empieza, por convención, con mayúscula. Dentro lleva un constructor, que indica qué datos hay que entregar al crear un objeto y cómo se convierten en propiedades.\n\n```js\nclass Flower {\n  constructor(pPosX, pPosY, pNumPetals) {\n    this.posX = pPosX;\n    this.posY = pPosY;\n    this.numPetals = pNumPetals;\n    this.size = 20;\n    this.flowerColor = \"lightblue\";\n  }\n  grow() {\n    this.size *= 1.01;\n  }\n  display() {\n    for (let i = 0; i < this.numPetals; i++) {\n      let angle = TWO_PI / this.numPetals * i;\n      fill(this.flowerColor);\n      circle(this.posX + cos(angle) * this.size,\n             this.posY + sin(angle) * this.size, this.size);\n    }\n  }\n}\n```\n\nLa palabra this sirve para referirse a las propiedades de la propia clase y distinguirlas de una variable cualquiera o de un parámetro. En \"this.posX = pPosX\", el lado izquierdo es la propiedad guardada en el objeto y el derecho es el valor recibido. Sin this trabajarías solo con el parámetro local.\n\nNo todas las propiedades vienen de parámetros. En el ejemplo, size y flowerColor reciben un valor fijo en el constructor, mientras que posición y pétalos cambian al crear cada flor.\n\nPara crear un objeto se usa new, seguida del nombre de la clase y, entre paréntesis, los argumentos del constructor. Los paréntesis importan porque se está llamando al constructor, no accediendo a una lista.\n\n```js\nlet flower;\nfunction setup() {\n  createCanvas(400, 400);\n  flower = new Flower(width * 0.5, height * 0.5, 8);\n}\nfunction draw() {\n  flower.grow();\n  flower.display();\n}\n```\n\nDeclarar la variable fuera de setup() permite usarla también en draw(). Para invocar un método o consultar una propiedad se escribe el nombre del objeto, un punto y el nombre del método o la propiedad, como en flower.display().\n\nEs habitual guardar cada clase en un archivo o pestaña aparte en OpenProcessing. La plataforma los enlaza sola y el sketch principal queda más limpio.\n\n### Arrays: muchas variables con un solo nombre\n\nUn array es una estructura que almacena muchos valores bajo un mismo nombre, entre corchetes y separados por comas. Puede guardar números, textos, booleanos, valores mezclados, otros arrays e incluso objetos.\n\n```js\nlet values = [100, 200, 300];\nlet colors = [\"pink\", \"lightblue\", \"lightgreen\"];\n```\n\nCada elemento ocupa una posición con un índice y el conteo empieza siempre en cero: el primero está en el índice 0 y el segundo en el 1. Para leerlo se escribe el nombre del array y el índice entre corchetes. Si un array guarda [20, 100, 500], el índice 0 devuelve el primer valor y el índice 1 el segundo, no el primero. Antes de decidir cuánto vale una variable que recoge un elemento, localiza su índice y cuenta desde cero.\n\nLa propiedad que informa de cuántos elementos tiene un array es length. Tres valores dan length igual a 3 y un array vacío, [], da length igual a 0. El último elemento se obtiene con array[array.length - 1], porque el último índice siempre es uno menos que el total. Índice máximo y cantidad total no coinciden.\n\nSi pasas un array a random(), p5.js devuelve directamente uno de sus elementos al azar, como en random(colors).\n\n### Recorrer y modificar arrays\n\nUn bucle for que va de 0 hasta length, sin incluir ese límite, visita cada posición y permite rellenar o leer la lista completa sin escribir cada línea a mano. Así puedes guardar cien valores y reutilizarlos en cada frame en lugar de generarlos de nuevo.\n\nTambién hay arrays dentro de arrays, útiles para parejas de coordenadas. En positions[0][0] el primer índice elige la pareja y el segundo su primer número.\n\nPara cambiar el tamaño de una lista se usan dos métodos opuestos. push() añade un elemento nuevo al final del array y pop() elimina el elemento que ocupa esa última posición. Añadir no es sumar y eliminar el último no borra una posición cualquiera.\n\n### Arrays de objetos\n\nLa combinación más potente es guardar objetos dentro de un array. Creas una clase Car con posición, velocidad, color y tamaño, y con métodos para dibujarse, moverse, comprobar los bordes y detenerse. Después creas diez coches con un bucle, los guardas en un array y en draw() recorres la lista llamando a los métodos de cada coche. Si el usuario hace clic, creas un coche en la posición del ratón y lo añades al final con push(), sin declarar una variable nueva por coche.\n\n## Para dominar antes del test\n\n- Diferencia entre clase, objeto, propiedad y método.\n- Uso de class, constructor, this y new con paréntesis.\n- Índices que empiezan en cero y lectura de un elemento concreto.\n- Significado de length y cálculo del último índice.\n- Diferencia entre push() para añadir al final y pop() para retirar el último.\n- Recorrido de arrays y de arrays de objetos con bucles for."},{"tema":10,"titulo":"Tema 10. Datos y librerías","md":"Este tema aplica lo aprendido para visualizar datos locales o de internet y ampliar p5.js con librerías.\n\n## Desarrollo\n\n### Visualizar datos con una herramienta propia\n\nEl mundo digital genera una cantidad enorme de datos que se pueden almacenar y analizar, fenómeno conocido como Big Data. Con p5.js construyes tu propia herramienta de visualización, sin limitarte a las opciones de un programa cerrado: cargas los datos, los lees y los conviertes en formas, posiciones, tamaños o interacciones.\n\n### Tablas y archivos CSV\n\nMuchos datos llegan en tablas de filas y columnas y cada celda se localiza por coordenadas. Como en los arrays, el conteo empieza en cero, así que la celda de la esquina superior izquierda es la coordenada (0, 0), no (1, 1).\n\nEl formato habitual para mover una tabla es CSV, siglas de valores separados por comas. Es texto plano: cada línea es una fila y los valores de cada columna se separan con comas. Cualquier hoja de cálculo puede exportarlo.\n\nEn p5.js el archivo se sube a Files y se carga en preload(), para que esté disponible antes de que setup() lo use. La función es loadTable() y su segundo parámetro merece atención.\n\n```js\nlet lakesData;\nfunction preload() {\n  lakesData = loadTable(\"lakes.csv\", \"header\");\n}\n```\n\nEl parámetro \"header\" no añade un encabezado ni recorta la tabla a su primera fila o columna. Indica que esa primera fila contiene los nombres de las columnas y no un dato más, y el programa la trata como cabecera.\n\nPara leer una celda se usa get() indicando primero la fila y después la columna. Por eso get(1, 2) se refiere a la segunda fila y la tercera columna: cada índice se traduce sumando uno. Si cambian los números, aplica la misma lectura en ese orden.\n\nCuando el contenido debe tratarse como número se usa getNum() en lugar de get(). get() puede entregar el valor como texto, mientras que getNum() asegura que la celda se obtenga como número y no como cadena. No sirve para forzar booleanos, sirve para trabajar con cantidades.\n\nPara recorrer la tabla completa necesitas saber cuántas filas tiene. Eso se obtiene con getRowCount(), cuyo resultado sirve como límite de un bucle for que pasa cada columna a un array distinto.\n\n### De la tabla a la visualización\n\nCon los datos extraídos se crea una clase Lake que recibe nombre, latitud, longitud y superficie. Con map() conviertes la longitud, de -180 a 180, al ancho del lienzo, y la latitud al alto, y el diámetro se deriva de la superficie. Creas un objeto por fila, los guardas en un array y en draw() los dibujas con display(). Un método con dist() hace la visualización interactiva: si el ratón entra en un círculo, sube su opacidad y muestra su nombre.\n\n### Datos en formato JSON\n\nJSON es una notación de objetos de JavaScript. La información llega más estructurada que en un CSV, como un array de objetos con propiedades con nombre, equivalentes a las columnas de la tabla.\n\nSe carga con loadJSON() en preload() y se accede a cada propiedad con punto, por ejemplo lakesData[i].name, sin crear un array separado por columna.\n\n```js\nfunction preload() {\n  lakesData = loadJSON(\"lakes.json\");\n}\nlet numLakes = Object.keys(lakesData).length;\n```\n\nHay una limitación: lo que devuelve loadJSON() es un objeto, así que no puedes pedirle su número de filas con getRowCount(), método propio de las tablas. La salida es contar sus claves con Object.keys(lakesData).length y usar ese total en el bucle.\n\n### Datos de internet y APIs\n\nComo los sketches viven en la web, pueden pedir datos en tiempo real sin cargar un archivo local. Los servicios los ofrecen mediante una API, una interfaz para pedir datos a un servidor web y recibir la respuesta, normalmente en JSON. No sirve para cargar librerías ni tablas locales.\n\nEl procedimiento es el mismo que con un JSON local, solo cambia el origen: pasas la dirección del servicio a loadJSON(). En el ejemplo del bitcoin, la respuesta trae objetos anidados y hay que bajar por la ruta bitcoinData.bpi.EUR.rate_float hasta el precio en euros.\n\nAlgunas APIs exigen registrarse para obtener una API_KEY, clave personal que se añade a la dirección e identifica quién accede. Distinta es la query: una petición de datos específicos que también se añade a la dirección, por ejemplo pedir artículos sobre un tema. La dirección localiza el servicio, la query precisa qué quieres y la clave acredita tu acceso.\n\n### Librerías: ampliar p5.js\n\nUna librería es código externo al núcleo de p5.js que permite ampliar sus funcionalidades y hacer tareas para las que p5.js no está pensado, como sonido, juegos, 3D o realidad virtual. Algunas las mantiene el equipo de p5.js, pero la mayoría procede de la comunidad, y esa procedencia no impide usarlas.\n\nEn OpenProcessing muchas ya vienen incluidas y se activan desde la pestaña Sketch de la barra lateral, con Show All para ver el catálogo. Es el caso de p5.sound: loadSound() carga un audio de Files y play() lo reproduce al hacer clic.\n\nOtras no están en esa lista. Puedes añadirlas con Add Custom Library si están alojadas en una web, o cargarlas editando index.html: subes su archivo a Files y colocas su etiqueta script antes de la línea que carga tu sketch.\n\n```html\n<script src=\"p5.scribble.js\"><\/script>\n<script src=\"mySketch.js\"><\/script>\n```\n\nCargar una librería no depende de un único camino ni de quién la haya creado: puede hacerse desde la barra lateral o desde el HTML. Con p5.scribble creas un objeto Scribble y usas scribbleRect() y scribbleEllipse() para dibujar con un trazo que imita el dibujo a mano.\n\n## Para dominar antes del test\n\n- Coordenadas desde (0, 0) y orden fila y columna en get().\n- CSV con valores separados por comas.\n- loadTable() en preload() y parámetro \"header\".\n- get() frente a getNum() y uso de getRowCount().\n- JSON, acceso por propiedades y conteo con Object.keys().\n- API y diferencia entre URL, query y API_KEY.\n- Librerías y sus dos vías de carga."}]};
+        var testData = [{"preguntas":[{"correcta":1,"explicacion":"ENIAC se construyó en los años cuarenta del siglo XX y podía reprogramarse para tareas distintas. Las máquinas anteriores estaban pensadas para un solo trabajo.","opciones":["En el siglo XIX, junto a las primeras calculadoras mecánicas","En el siglo XX, durante los años cuarenta","En el siglo XVIII, con los primeros autómatas programables","En el siglo XXI, con la llegada de los teléfonos inteligentes"],"pregunta":"Si te piden ubicar en el tiempo la aparición de ENIAC, la primera computadora electrónica de uso general, ¿en qué siglo la colocas?"},{"correcta":2,"explicacion":"Un algoritmo es una secuencia finita y ordenada de pasos entre una entrada y una salida. Si cambia el orden de los pasos, como al convertir Fahrenheit a Celsius, el resultado deja de ser correcto.","opciones":["Es el lenguaje máquina que entiende directamente el procesador","Es un programa ya compilado y listo para ejecutarse sin cambios","Es un conjunto de instrucciones definidas, ordenadas y finitas para resolver un problema o procesar datos","Es la interfaz visual con la que el usuario controla una aplicación"],"pregunta":"Un compañero dice que un algoritmo es solo una fórmula matemática complicada. ¿Qué definición lo corrige mejor?"},{"correcta":0,"explicacion":"Calcular una ruta exige seguir pasos ordenados y decidir entre variables como distancia, rapidez y tráfico. También usan algoritmos las recomendaciones de streaming y la selección de perfiles en aplicaciones de citas.","opciones":["Una aplicación de mapas que calcula una ruta valorando distancia, transporte y tráfico","Una pantalla apagada que no muestra ninguna información al usuario","Un cable que conecta físicamente el teclado con el ordenador","El ventilador que enfría los componentes internos del equipo"],"pregunta":"¿Cuál de estas situaciones muestra con más claridad un algoritmo trabajando en la vida cotidiana?"},{"correcta":3,"explicacion":"Dos estados posibles, encendido y apagado, se representan con 1 y 0. Combinando esos valores binarios el procesador representa números, texto e imágenes.","opciones":["Una lógica decimal, basada en diez estados posibles por transistor","Una lógica ternaria, con tres valores combinados en cada operación","Una lógica hexadecimal, porque trabaja con dieciséis símbolos a la vez","Una lógica binaria, que representa todo combinando unos y ceros"],"pregunta":"Los transistores de un procesador solo pueden estar encendidos o apagados. ¿Qué tipo de lógica se deriva de ese hecho?"},{"correcta":1,"explicacion":"En un lenguaje compilado todo el programa se convierte a lenguaje máquina antes de ejecutarse. Esa preparación previa hace que suela ejecutarse más rápido que uno interpretado.","opciones":["Se traduce línea a línea solo cuando el usuario pulsa un botón","Se traduce completo a lenguaje máquina en un paso previo llamado compilación","Se convierte primero en elementos visuales que se conectan entre sí","No necesita traducción porque el procesador entiende su sintaxis directamente"],"pregunta":"¿Qué ocurre con un programa escrito en un lenguaje compilado como C o C++ antes de poder ejecutarse?"},{"correcta":2,"explicacion":"El intérprete traduce el código en el momento de la ejecución, lo que facilita programar y probar. A cambio, el rendimiento suele ser menor que el de un lenguaje compilado.","opciones":["Se traduce entero meses antes y nunca vuelve a revisarse","Se ejecuta sin ningún tipo de traducción a lenguaje máquina","Se va traduciendo a lenguaje máquina a medida que el programa se ejecuta","Se imprime en papel y el procesador lee la versión impresa"],"pregunta":"¿Cómo se ejecuta un programa en un lenguaje interpretado?"},{"correcta":0,"explicacion":"JavaScript es un lenguaje interpretado y de alto nivel, muy usado en la web. No es un entorno gráfico ni se escribe en lenguaje máquina.","opciones":["JavaScript es un lenguaje interpretado","JavaScript es un entorno gráfico de programación","JavaScript es el lenguaje máquina propio de los navegadores","JavaScript es una librería gráfica sin sintaxis propia"],"pregunta":"Si en un debate alguien clasifica JavaScript como lenguaje compilado de bajo nivel, ¿qué corrección es la adecuada?"},{"correcta":3,"explicacion":"Los principios básicos de la programación son transferibles entre lenguajes. Al cambiar de lenguaje cambia la forma de escribirlos, no la idea que hay detrás.","opciones":["Dejan de servir porque cada lenguaje inventa sus propios principios","Solo sirven si trabajas con el mismo editor de texto que antes","Dependen por completo de la tarea concreta que quieras resolver","Se mantienen y se transfieren, lo que cambia principalmente es la sintaxis"],"pregunta":"Pasas de programar en JavaScript a programar en Python. ¿Qué pasa con los principios básicos que ya aprendiste, como variables o bucles?"},{"correcta":1,"explicacion":"P5.js hereda el espíritu de Processing, que estaba basado en Java, pero es una librería de JavaScript. Por eso funciona directamente en la web sin instalar nada.","opciones":["Un motor de videojuegos escrito en C++ para realidad virtual","Una librería de JavaScript pensada para la web y apoyada por la Fundación Processing","Una versión de Java que exige instalar un entorno de escritorio","Un entorno gráfico que sustituye todo el código por bloques visuales"],"pregunta":"¿Cómo describes correctamente qué es P5.js dentro de la familia Processing?"},{"correcta":2,"explicacion":"Lo definitorio es construir el programa conectando elementos visuales en lugar de escribir código, como en Max-MSP o Pure Data. Tener botones o paneles no basta para ser un entorno gráfico de programación.","opciones":["Mostrar los resultados en una ventana con colores personalizables","Permitir cambiar el tamaño del lienzo desde un panel lateral","Sustituir el código escrito por elementos visuales que se colocan y se conectan entre sí","Incluir ejemplos de código listos para copiar y pegar"],"pregunta":"Una herramienta presume de ser un entorno gráfico de programación. ¿Qué rasgo debe cumplir para serlo de verdad y no solo tener una interfaz bonita?"}],"tema":1,"titulo":"Tema 1. Programación creativa"},{"preguntas":[{"correcta":0,"explicacion":"setup() se ejecuta una única vez al arrancar y sirve para el estado inicial, como crear el lienzo. Todo lo que se dibuja de forma continua va en draw().","opciones":["En setup(), que se ejecuta una sola vez al inicio","En draw(), que se repite en cada vuelta del bucle","En createCanvas(), que se ejecuta después de cada dibujo","Fuera de toda función, porque se repite automáticamente"],"pregunta":"En un sketch de P5.js necesitas crear el lienzo y dejar listo el estado inicial. ¿Dónde va ese código y cuántas veces se ejecuta?"},{"correcta":2,"explicacion":"draw() se repite por defecto a sesenta frames por segundo. Esa repetición constante es la base para crear animación en P5.js.","opciones":["A un frame por segundo, para ahorrar recursos del navegador","Solo cuando el usuario mueve el ratón sobre el lienzo","A unos sesenta frames por segundo, en bucle continuo","A diez frames por segundo, igual que un dibujo animado antiguo"],"pregunta":"Dejas un sketch funcionando sin tocar la velocidad del bucle. ¿A qué ritmo se ejecuta draw() por defecto?"},{"correcta":1,"explicacion":"El origen de coordenadas está en la esquina superior izquierda del lienzo. La x crece hacia la derecha y la y crece hacia abajo, al contrario que en los ejes matemáticos habituales.","opciones":["Aparece en el centro del lienzo y se desplaza hacia arriba","Aparece en la esquina superior izquierda y se desplaza hacia abajo","Aparece en la esquina inferior derecha y se desplaza hacia la izquierda","Aparece en la esquina superior derecha y se desplaza hacia abajo"],"pregunta":"Dibujas un punto en la posición (0, 0) y luego aumentas su coordenada y. ¿Dónde aparece y hacia dónde se desplaza?"},{"correcta":3,"explicacion":"createCanvas recibe primero el ancho y después el alto, en píxeles. Por eso createCanvas(400, 200) crea un lienzo más ancho que alto.","opciones":["Un lienzo cuadrado de 200 píxeles por cada lado","Un lienzo de 200 píxeles de ancho por 400 de alto","Un lienzo que ocupa siempre toda la ventana del navegador","Un lienzo de 400 píxeles de ancho por 200 de alto"],"pregunta":"Escribes createCanvas(400, 200) dentro de setup(). ¿Qué lienzo obtienes exactamente?"},{"correcta":2,"explicacion":"Las formas incluidas son point(), line(), rect(), ellipse(), triangle(), quad() y arc(), entre otras. Un pentágono se crea con beginShape(), varios vertex() y endShape().","opciones":["Porque el pentágono solo se puede cargar como imagen externa","Porque P5.js no dibuja formas de más de cuatro lados en ningún caso","Porque no existe como forma incluida y se construye como forma personalizada marcando sus vértices","Porque pentagon() solo funciona si antes activas el modo HSB"],"pregunta":"Buscas en la referencia un método pentagon() para dibujar un pentágono y no lo encuentras. ¿Por qué y cómo lo resuelves?"},{"correcta":0,"explicacion":"El comentario de una línea empieza con // y el programa ignora todo lo que sigue en esa línea. Para comentarios de varias líneas se encierra el texto entre /* y */.","opciones":["Empiezas la línea con // y escribes la nota a continuación","Empiezas la línea con una sola barra y un espacio","Encierras la línea entre dos asteriscos sueltos al principio y al final","Escribes la nota en mayúsculas para que el programa la ignore"],"pregunta":"Quieres desactivar una instrucción sin borrarla y dejar una nota breve en la misma línea. ¿Qué escritura usas?"},{"correcta":1,"explicacion":"strokeWeight() define el grosor del trazo y por defecto vale 1 píxel. Ojo con las confusiones: stroke() da color al trazo, fill() al relleno y strokeWidth() no existe en P5.js.","opciones":["stroke(), porque es la que define todo lo relacionado con el trazo","strokeWeight(), que fija el grosor del trazo en píxeles","fill(), indicando el grosor como primer parámetro","strokeWidth(), creada justo para ese ajuste concreto"],"pregunta":"El borde de tus figuras se ve demasiado fino y quieres hacerlo de 5 píxeles. ¿Qué función ajustas?"},{"correcta":3,"explicacion":"Con un solo parámetro entre 0 y 255 trabajas en escala de grises. El 0 es negro, el 255 es blanco y los valores intermedios son grises.","opciones":["background(255), porque es el valor máximo de la escala","background(128), porque es el punto medio entre los extremos","background(100), porque redondea la escala a cien pasos","background(0), porque el cero equivale a negro"],"pregunta":"Trabajas en escala de grises con un solo número y quieres pintar el fondo completamente negro. ¿Qué valor pasas a background()?"},{"correcta":2,"explicacion":"En RGB los tres números son rojo, verde y azul. Con rojo y azul a 255 y verde a 0 el resultado es magenta; el rojo puro sería fill(255, 0, 0).","opciones":["Rojo puro, porque el primer canal está al máximo","Azul puro, porque el último canal está al máximo","Magenta, porque combina rojo y azul al máximo sin nada de verde","Blanco, porque dos canales encendidos equivalen a luz total"],"pregunta":"Lees el código fill(255, 0, 255) de un compañero. ¿Qué color está pidiendo y por qué?"},{"correcta":1,"explicacion":"El cuarto parámetro de fill() y de stroke() es el alfa: 0 es transparente y 255 es opaco. Un 128 da una transparencia cercana al cincuenta por ciento.","opciones":["El brillo del color, dentro de una escala de cero a mil","La transparencia o alfa, con un valor cercano a la mitad entre transparente y opaco","El tono del color cuando se trabaja en modo HSB","La saturación que se aplica solo al canal magenta"],"pregunta":"En fill(255, 0, 255, 128) aparece un cuarto número que no habías usado hasta ahora. ¿Qué controla ese 128?"}],"tema":2,"titulo":"Tema 2. Primeros pasos. Formas y colores"},{"preguntas":[{"correcta":1,"explicacion":"let y var crean variables y ambas funcionan en el curso. let es la forma introducida en 2015 y const se reserva para valores fijos.","opciones":["Solo var sirve en p5.js, porque let dejó de funcionar en 2015","Ambas permiten crear variables y hoy las dos son válidas, aunque let es la forma moderna","let solo sirve para valores que nunca cambian","var crea variables y let solo crea funciones"],"pregunta":"En un sketch necesitas guardar un valor que va a cambiar mientras el programa se ejecuta. ¿Qué afirmación sobre let y var es correcta?"},{"correcta":2,"explicacion":"Declarar es reservar el espacio y darle nombre a la variable. Asignar es darle un valor con el signo igual, algo que aquí se hace en un segundo paso.","opciones":["Primero se asignó el valor y después se comparó con 75","Primero se ejecutó la variable y después se borró","Primero se declaró la variable sin valor y después se le asignó 75","Las dos líneas hacen exactamente lo mismo que una función"],"pregunta":"Observa este código: let size; size = 75; ¿Qué ocurrió en cada parte?"},{"correcta":0,"explicacion":"Una variable declarada dentro de una función solo existe en esa función, es local. Si se declara fuera de todas, su alcance es global y puede usarse en setup() y en draw().","opciones":["Declararla fuera de setup() y de draw() para que sea global y ambas la compartan","Escribir su nombre en mayúsculas dentro de draw()","Declararla otra vez con un valor distinto en cada fotograma","Convertirla en un comentario para que p5.js la ignore"],"pregunta":"Una variable se declara dentro de setup() pero draw() también necesita usarla y el programa marca error. ¿Cuál es la solución propia del alcance o scope?"},{"correcta":3,"explicacion":"El orden aritmético manda multiplicar y dividir antes que sumar y restar. Primero 2 por 5 da 10 y después 5 más 10 da 15, salvo que uses paréntesis para cambiar ese orden.","opciones":["35, porque se calcula de izquierda a derecha sin excepciones","70, porque la suma se repite dos veces","25, porque primero se suman 5 y 2","15, porque primero se hace la multiplicación y luego la suma"],"pregunta":"¿Cuánto vale x al terminar esta línea? let x = 5 + 2 * 5;"},{"correcta":1,"explicacion":"x += 5 equivale a x = x + 5 y deja x en 15. Después x++ es el atajo para sumar uno, así que el valor final es 16.","opciones":["15, porque x++ no modifica la variable","16, porque suma 5 y luego suma 1","51, porque los símbolos se leen como texto","10, porque las abreviaturas no cambian el valor original"],"pregunta":"Parte de este código: let x = 10; x += 5; x++; ¿Cuánto vale x al final?"},{"correcta":2,"explicacion":"El operador % es el módulo y devuelve el resto de dividir. Al dividir 20 entre 6 caben 3 grupos y sobran 2, por eso el resultado es 2.","opciones":["Devuelve 3, porque % es una división normal","Devuelve 0, porque % siempre anula el resultado","Devuelve 2, porque % es el módulo y entrega el resto de la división","Devuelve 26, porque % suma ambos números"],"pregunta":"En una animación quieres saber el resto que queda al repartir un valor entre varios grupos. ¿Cuánto devuelve la operación 20 % 6 y qué significa ese símbolo?"},{"correcta":0,"explicacion":"width y height son variables que p5.js ya trae creadas con el ancho y el alto actuales del canvas. PI, en cambio, es una constante útil para ángulos y arcos.","opciones":["line(0, 0, width, height); porque width y height son variables del sistema con el tamaño actual del canvas","line(0, 0, 100, 100); porque esos valores se adaptan solos","line(width, width, height, height); porque basta repetir las variables","line(0, 0, PI, PI); porque PI guarda el ancho del lienzo"],"pregunta":"Quieres trazar una línea que siempre cruce todo el lienzo de esquina a esquina, aunque cambies el tamaño en createCanvas(). ¿Qué código lo logra?"},{"correcta":3,"explicacion":"Definir una función es escribir su estructura una sola vez con la palabra function. Escribir su nombre con valores entre paréntesis es invocarla, y entonces el programa salta a su cuerpo y lo ejecuta.","opciones":["Se está creando una variable global llamada changeStyle","Se está definiendo la función por primera vez","Se está comparando changeStyle con 10 y con 100","Se está invocando o llamando a la función para que se ejecute"],"pregunta":"En tu código aparece la línea changeStyle(10, 100); fuera de cualquier definición. ¿Qué está pasando ahí?"},{"correcta":0,"explicacion":"Los parámetros son las variables que la función recibe al definirla. Al invocarla, cada valor se asigna a su parámetro siguiendo el mismo orden en que aparecen.","opciones":["grosor recibe 10 y colorFondo recibe 255, porque los valores ocupan el lugar de cada parámetro en orden","grosor recibe 255 y colorFondo recibe 10, porque se leen al revés","Ambos parámetros reciben 255, porque manda el último valor","Los valores se ignoran y la función usa siempre ceros"],"pregunta":"Una función está definida como function changeStyle(grosor, colorFondo) y se invoca con changeStyle(10, 255). ¿Cómo se reparten esos valores?"},{"correcta":1,"explicacion":"return entrega el resultado al punto desde donde se llamó a la función y va al final del cuerpo, antes de cerrar la llave. Ese valor devuelto puede guardarse, por ejemplo, en una variable o pasarse a otra función.","opciones":["Para repetir la función en un bucle infinito","Para devolver el valor calculado a quien invocó la función, de modo que pueda guardarse en una variable","Para declarar los parámetros de la función","Para dibujar el resultado directamente en el canvas"],"pregunta":"Una función convierte grados con esta estructura: calcula un resultado dentro de una variable local y en la última línea escribe return resultado;. ¿Para qué sirve ese return?"}],"tema":3,"titulo":"Tema 3. Variables y funciones"},{"preguntas":[{"correcta":2,"explicacion":"Las tres partes del for son estado inicial, test y actualización, y el cuerpo es el código entre llaves. El test se comprueba antes de cada vuelta y, si es falso, el bucle se detiene.","opciones":["Es el cuerpo del bucle, porque está entre paréntesis","Es la actualización, porque suma uno en cada vuelta","Es el test o condición que se comprueba antes de cada vuelta para decidir si el cuerpo se ejecuta","Es el estado inicial, porque aparece antes de la actualización"],"pregunta":"En la cabecera for (let i = 0; i < 5; i++) falta identificar una de sus tres partes. ¿Cuál es el papel de i < 5?"},{"correcta":0,"explicacion":"Para contar vueltas se enumeran los valores que cumplen el test. Con i menor que 5 esos valores son 0, 1, 2, 3 y 4, en total cinco ejecuciones.","opciones":["5 veces, con i valiendo 0, 1, 2, 3 y 4","6 veces, porque también se cuenta cuando i vale 5","4 veces, porque el 0 no cuenta como vuelta","Infinitas veces, porque draw() se repite"],"pregunta":"¿Cuántas veces se ejecuta el cuerpo de este bucle? for (let i = 0; i < 5; i++) { circle(i * 20, 100, 15); }"},{"correcta":1,"explicacion":"La actualización no tiene que ser de uno en uno, aquí es i += 20. Como el test es menor o igual que width, el valor 100 también cumple y se incluye.","opciones":["Solo 0 y 100, porque son los extremos","0, 20, 40, 60, 80 y 100, porque avanza de veinte en veinte e incluye el límite al usar menor o igual que","1, 21, 41, 61, 81 y 101, porque siempre se empieza en uno","0, 20, 40, 60 y 80, porque el 100 nunca se alcanza"],"pregunta":"Un bucle usa for (let i = 0; i <= width; i += 20) sobre un canvas de 100 de ancho. ¿Qué valores toma i?"},{"correcta":3,"explicacion":"La comprobación del test es previa a cada ejecución del cuerpo. Como 10 no es menor que 5 desde el inicio, el cuerpo nunca llega a ejecutarse.","opciones":["Se ejecuta una sola vez para comprobar el error","Se ejecuta cinco veces empezando en 10","Se ejecuta hasta que i baja hasta 5","No se ejecuta ninguna vez, porque el test ya es falso en la primera comprobación"],"pregunta":"¿Qué pasa con este bucle? for (let i = 10; i < 5; i++) { circle(i, 50, 20); }"},{"correcta":1,"explicacion":"En los bucles anidados cada combinación de una vuelta externa con una interna produce un elemento. Por eso el total es la multiplicación de ambas cantidades, 4 por 5 igual a 20.","opciones":["9, porque se suman las vueltas de ambos bucles","20, porque se multiplican las vueltas del externo por las del interno","5, porque solo cuenta el bucle interno","4, porque el bucle interno se ejecuta una sola vez"],"pregunta":"En una rejilla, el bucle externo se ejecuta 4 veces y el interno se completa 5 veces en cada vuelta del externo. ¿Cuántos círculos se dibujan en total?"},{"correcta":2,"explicacion":"El bucle interno se completa entero en cada vuelta del externo. Primero termina toda la columna con i fija y, cuando acaba, el externo avanza y j vuelve a empezar.","opciones":["Se detiene a la mitad y espera al siguiente fotograma","Cambia i a su siguiente valor y deja j sin usar","Recorre por completo todos sus valores de j, dibujando toda la columna, y solo después el externo avanza","Se ejecuta una sola vez con j igual a i"],"pregunta":"En una rejilla con i para la x y j para la y, el bucle externo está en su primera vuelta con i igual a 0. ¿Qué hace el bucle interno antes de que i avance?"},{"correcta":3,"explicacion":"Sin parámetros, random() devuelve valores entre 0 y 1. Además, random siempre devuelve números decimales, nunca solo enteros, aunque los límites sean enteros.","opciones":["Solo el valor 0 o el valor 1, sin nada intermedio","Enteros entre 0 y 100","Un error, porque random exige siempre dos parámetros","Decimales entre 0 y 1, distintos en cada llamada"],"pregunta":"Llamas a random() sin ningún parámetro dentro de un sketch. ¿Qué tipo de valores puedes esperar?"},{"correcta":0,"explicacion":"Con un solo parámetro, random devuelve entre 0 y ese valor. Con dos parámetros devuelve entre el primero y el segundo, por eso random(100, 200) da valores en ese intervalo.","opciones":["random(100, 200), porque con dos parámetros el primero es el mínimo y el segundo el máximo","random(200), porque un solo parámetro marca el mínimo","random(), porque luego se multiplica solo hasta 200","random(100), porque ese valor ya incluye el rango completo"],"pregunta":"Necesitas un diámetro que quede siempre entre 100 y 200. ¿Qué llamada a random es la adecuada?"},{"correcta":1,"explicacion":"int se queda con la parte entera y floor redondea hacia abajo, ambos dan 12 con 12.8. ceil redondea hacia arriba y round al entero más cercano, ambos dan 13 en este caso.","opciones":["int da 13, floor da 13, ceil da 12 y round da 12","int da 12, floor da 12, ceil da 13 y round da 13","Las cuatro funciones dan 13, porque todas redondean igual","Las cuatro funciones dan 12, porque todas cortan los decimales"],"pregunta":"Tienes el decimal 12.8 y necesitas convertirlo a entero de varias maneras. ¿Qué conjunto de resultados es correcto?"},{"correcta":1,"explicacion":"draw() se repite por defecto a unos 60 fotogramas por segundo, por eso un random en su interior cambia sin parar. frameRate baja esa velocidad al valor indicado y noLoop, sin parámetros, limita draw() a una única ejecución.","opciones":["frameRate(2) acelera el sketch y noLoop() lo repite dos veces","frameRate(2) hace que draw() vaya a 2 fotogramas por segundo y noLoop() hace que draw() se ejecute una sola vez","Ambos sirven para convertir decimales en enteros","Ambos borran los valores aleatorios y dejan el dibujo en blanco"],"pregunta":"Un dibujo con random dentro de draw() parpadea porque todo cambia en cada fotograma. ¿Qué hacen frameRate(2) y noLoop() si los usas como control?"}],"tema":4,"titulo":"Tema 4. Bucles y aleatoriedad"},{"preguntas":[{"correcta":1,"explicacion":"El operador <= incluye la igualdad, así que vidas <= 0 se cumple al llegar a cero y también si el valor baja de cero. En cambio > excluye ese límite y < sin el igual no lo representaría igual.","opciones":["vidas > 0, porque todavía quedan vidas por gastar","vidas <= 0, porque incluye el caso de llegar exactamente a cero","vidas == 5, porque es el valor inicial de la variable","vidas < 5, porque cualquier pérdida ya termina el juego"],"pregunta":"En un sketch se guarda let vidas = 5; y se quiere marcar el fin del juego solo cuando ya no quede ninguna vida. ¿Qué comparación describe bien ese momento?"},{"correcta":2,"explicacion":"Como value == 0 es falso, el programa salta el bloque del if y ejecuta el else, que aplica fill(0, 0, 255). Ese es el fill() activo justo antes de dibujar el círculo, y en RGB ese color es azul.","opciones":["Rojo, porque el primer fill() del código es el que manda","Negro, porque ningún bloque cambia el color por defecto","Azul, porque al no cumplirse la condición se ejecuta el else","Blanco, porque value es distinto de cero"],"pregunta":"Observa este código: if (value == 0) { fill(255, 0, 0); } else { fill(0, 0, 255); } circle(100, 100, 50); Si value vale 3, ¿de qué color se dibuja el círculo?"},{"correcta":0,"explicacion":"La cadena se recorre en orden y entra únicamente en el primer bloque verdadero. Una vez que entra en uno, ya no evalúa el resto de la cadena.","opciones":["Solo el primer bloque cuya condición sea verdadera","Los dos bloques verdaderos, uno después del otro","El else final, porque detecta que hay conflicto","Ninguno, porque el programa marca error"],"pregunta":"En una cadena con if, else if y else, dos de las condiciones resultan verdaderas al mismo tiempo. ¿Qué bloque se ejecuta?"},{"correcta":3,"explicacion":"Primero se resuelve cada comparación: 5 >= 5 es true porque >= incluye la igualdad, y 10 > 5 también es true. El operador && devuelve true únicamente cuando los dos lados son verdaderos, como ocurre aquí.","opciones":["false, porque 5 no es mayor que 5","false, porque basta un término dudoso para que todo falle","Solo se puede saber al ejecutar el sketch","true, porque ambas comparaciones son verdaderas"],"pregunta":"Evalúa paso a paso la expresión (5 >= 5) && (10 > 5). ¿Cuál es su resultado?"},{"correcta":1,"explicacion":"El primer término es falso, pero el segundo es verdadero. El operador || solo da false cuando los dos términos son falsos, así que una sola parte verdadera alcanza.","opciones":["false, porque el primer término es falso","true, porque con || basta que al menos un término sea verdadero","false, porque || exige que los dos términos sean verdaderos","true, porque los dos términos son verdaderos"],"pregunta":"Tienes la expresión (5 > 5) || (10 > 5). ¿Qué resultado da y por qué?"},{"correcta":2,"explicacion":"El break es lo que hace salir del switch al terminar un case. Sin break, la ejecución continúa hacia abajo y puede ejecutar el código de los casos siguientes.","opciones":["El programa sale del switch de inmediato","Se repite el mismo case hasta que acabe draw()","La ejecución sigue y entra también en los case siguientes","Se ejecuta default aunque ya hubo una coincidencia"],"pregunta":"En un switch, un case coincide con el valor evaluado pero su bloque no termina con break. ¿Qué pasa después?"},{"correcta":0,"explicacion":"El bloque default se ejecuta precisamente cuando ningún case coincide con el valor evaluado. En este caso aplica fill(0), que en escala de grises es negro.","opciones":["Negro, porque al no coincidir ningún case se ejecuta default","El del case 2, por ser el valor válido más cercano","Ninguno, porque un valor fuera de rango detiene el sketch","El del case 0, porque el switch siempre empieza por ahí"],"pregunta":"Un switch evalúa la variable option, que vale 7, y solo tiene case 0, case 1 y case 2, además de un default que pone fill(0). ¿Qué color se aplica?"},{"correcta":3,"explicacion":"La condición solo se cumple en los múltiplos de 120, es decir, cada 120 frames. A 60 frames por segundo, el periodo en segundos se obtiene dividiendo el divisor entre 60, y 120 entre 60 es 2.","opciones":["Cada 120 segundos, porque el divisor indica segundos","Cada frame, porque el módulo siempre da cero","Cada medio segundo, porque 120 es el doble de 60","Cada 2 segundos, porque 120 dividido entre 60 da 2"],"pregunta":"Un sketch corre a 60 frames por segundo y redibuja un patrón cuando se cumple frameCount % 120 == 0. ¿Cada cuánto tiempo se redibuja?"},{"correcta":1,"explicacion":"millis() devuelve los milisegundos transcurridos desde que inició el sketch, no una cuenta de frames. Un umbral de 2500 milisegundos equivale a 2,5 segundos.","opciones":["Cada 2500 frames desde que empezó el sketch","Cada 2,5 segundos, porque millis() trabaja en milisegundos","Cada 25 segundos, porque hay que contar también el frame actual","Cada 2,5 frames, porque millis() cuenta frames por segundo"],"pregunta":"Guardas en una variable el valor de millis() del último cambio y en cada frame restas ese momento del tiempo actual. Si actúas cuando la diferencia supera 2500, ¿cada cuánto se repite la acción?"},{"correcta":2,"explicacion":"El total de iteraciones se obtiene multiplicando filas por columnas: 4 por 5 son 20 posiciones. En cada posición entra el if o el else, así que siempre sale una figura, y lo único que cambia con la probabilidad es de qué tipo es cada una.","opciones":["9 figuras, porque se suman filas y columnas","Depende solo de la probabilidad, sin importar la cuadrícula","20 figuras, porque cada iteración dibuja una figura u otra","5 figuras, porque solo cuenta el bucle de las columnas"],"pregunta":"Dos bucles anidados recorren 4 filas y 5 columnas. Dentro, si random() supera una probabilidad se dibuja un círculo y, si no, en el else se dibuja una línea. ¿Cuántas figuras se dibujan en total en una pasada completa?"}],"tema":5,"titulo":"Tema 5. Condicionales"},{"preguntas":[{"correcta":1,"explicacion":"mouseX guarda la coordenada horizontal y mouseY la vertical del ratón en el frame actual. Al dibujar con esos valores en cada vuelta de draw(), la figura acompaña al cursor.","opciones":["width y height, porque marcan el centro del canvas","mouseX y mouseY, porque guardan la posición actual del ratón","pmouseX y pmouseY, porque siempre van un paso por delante","frameCount y millis(), porque actualizan la posición con el tiempo"],"pregunta":"Quieres que un círculo siga al cursor en todo momento dentro de draw(). ¿Qué par de variables debes usar como centro del círculo?"},{"correcta":2,"explicacion":"pmouseX y pmouseY guardan la posición del ratón en el frame anterior. Unir ese punto con el actual en cada frame crea segmentos cortos y seguidos que se perciben como una línea continua.","opciones":["La posición que tendrá el ratón en el frame siguiente","El punto donde se hizo el último clic","La posición del ratón en el frame anterior, que se une con la actual","El centro del canvas calculado automáticamente"],"pregunta":"Para lograr un trazo continuo tipo pincel se dibuja line(pmouseX, pmouseY, mouseX, mouseY). ¿Qué aportan las variables con prefijo p?"},{"correcta":0,"explicacion":"mouseIsPressed es una variable del sistema, no una función, y su valor ya es booleano: true mientras se pulsa algún botón y false cuando no se pulsa ninguno. Por eso puede ir directa como condición.","opciones":["Porque mouseIsPressed es una variable booleana que ya vale true o false","Porque mouseIsPressed es una función que devuelve el botón pulsado","Porque p5.js convierte cualquier variable en un número mayor que cero","Porque if acepta nombres de funciones sin paréntesis"],"pregunta":"En un condicional escribes simplemente if (mouseIsPressed) para agrandar un círculo mientras se mantiene pulsado el ratón. ¿Por qué funciona sin comparar con nada más?"},{"correcta":3,"explicacion":"La variable que indica qué botón se pulsó es mouseButton, y sus valores se comparan con las constantes LEFT, RIGHT y CENTER. Esas constantes no llevan ningún sufijo añadido.","opciones":["mouseButton == LEFT_BUTTON","mouseIsPressed == LEFT","mouseX == LEFT","mouseButton == LEFT"],"pregunta":"Dentro de un if (mouseIsPressed) quieres distinguir si el clic fue con el botón izquierdo. ¿Qué comparación es la correcta?"},{"correcta":1,"explicacion":"Las diferencias son 300 en x y 400 en y. Se elevan al cuadrado, se suman y se saca la raíz cuadrada: la raíz de 90000 más 160000 es la raíz de 250000, que es 500.","opciones":["700, porque se suman las dos diferencias","500, porque la raíz de 300 al cuadrado más 400 al cuadrado es 500","100, porque solo cuenta la diferencia menor","250000, porque no hay que aplicar la raíz cuadrada"],"pregunta":"Calcula dist() entre el ratón, situado en (100, 200), y el centro de un círculo situado en (400, 600). ¿Qué distancia devuelve?"},{"correcta":2,"explicacion":"map() mantiene la proporción que el valor ocupa en su rango de origen. El 50 ocupa la mitad del rango de 0 a 100, así que en el rango de 0 a 200 corresponde a su mitad, que es 100.","opciones":["50, porque map() conserva siempre el valor de entrada","25, porque el rango nuevo es el doble y hay que dividir","100, porque 50 es la mitad del rango de origen y la mitad de 200 es 100","200, porque map() siempre devuelve el máximo de salida"],"pregunta":"Aplicas map() para convertir el valor 50, que está en un rango de 0 a 100, a un rango nuevo de 0 a 200. ¿Qué valor obtienes?"},{"correcta":0,"explicacion":"El orden de los cinco argumentos es fijo: primero el valor, después el mínimo y el máximo de origen, y al final el mínimo y el máximo de destino. Aquí el origen es la posición del ratón en el ancho del canvas y el destino es el rango de transparencia.","opciones":["map(mouseX, 0, width, 0, 255)","map(0, 255, mouseX, 0, width)","map(mouseX, 0, 255, 0, width)","map(255, width, 0, mouseX, 0)"],"pregunta":"En un canvas de ancho 400 quieres que la transparencia de un fill() siga a mouseX, que va de 0 a 399, cuando la transparencia solo admite de 0 a 255. ¿Qué llamada a map() es la adecuada?"},{"correcta":3,"explicacion":"Las teclas especiales no se identifican bien con key, que guarda caracteres alfanuméricos. Para las flechas se usa keyCode junto con constantes como UP_ARROW, DOWN_ARROW, LEFT_ARROW y RIGHT_ARROW.","opciones":["key comparada con el texto de la flecha, porque key cubre todas las teclas","mouseButton comparada con UP, porque las flechas cuentan como botones","keyIsPressed comparada con el carácter de la flecha","keyCode comparada con la constante UP_ARROW"],"pregunta":"Tu personaje debe moverse cuando el usuario pulsa la flecha hacia arriba. ¿Qué combinación debes usar para detectar esa tecla?"},{"correcta":1,"explicacion":"keyReleased() es una función de evento o callback que p5.js invoca justo cuando se suelta una tecla. En cambio keyIsPressed es solo una variable booleana de consulta y keyIsDown() es una función para preguntar por una tecla concreta, no un callback.","opciones":["La variable keyIsPressed, asignándole el código al inicio","La función de evento keyReleased(), que p5.js llama al soltar la tecla","La función keyIsDown(), porque es el callback de soltar","La variable key, guardando en ella el código del bloque"],"pregunta":"Quieres que al soltar una tecla se ejecute una sola vez un bloque de código, y no que se consulte su estado en cada frame. ¿Qué debes definir?"},{"correcta":2,"explicacion":"La interacción necesita evaluación continua, y eso lo da draw() repitiéndose cada frame. Si el código queda en setup() solo se evalúa una vez al inicio, y noLoop() además detiene ese ciclo continuo.","opciones":["Porque setup() borra las variables del ratón al terminar","Porque el ratón solo se puede leer si frameRate vale 2","Porque setup() se ejecuta una sola vez y noLoop() detiene el ciclo continuo de draw()","Porque background() en setup() tapa cualquier respuesta al ratón"],"pregunta":"Un sketch debería responder al ratón en tiempo real, pero el autor puso todo el código de lectura del ratón dentro de setup() y además llamó a noLoop(). ¿Por qué la interacción no funciona?"}],"tema":6,"titulo":"Tema 6. Interacción"},{"preguntas":[{"correcta":1,"explicacion":"Sumar a la posición en cada ejecución de draw() desplaza la figura. Cuanto mayor es la cantidad sumada por frame, mayor es su velocidad.","opciones":["Que la elipse cambie de color en cada frame sin moverse","Que la elipse se desplace de forma continua, más rápido que si se sumara 1","Que la elipse aparezca una sola vez y luego se detenga","Que la elipse crezca 5 píxeles de diámetro en cada frame"],"pregunta":"En un sketch, una elipse se dibuja en la posición posX y al final de draw() se suma 5 a esa variable en cada frame. ¿Qué efecto produce ese incremento constante?"},{"correcta":0,"explicacion":"Al invertir el signo de la velocidad, la figura sigue avanzando pero en sentido contrario. Así, si bajaba, pasa a subir al tocar el borde.","opciones":["Invertir el signo de su velocidad vertical","Poner su posición vertical a cero","Detener draw() con noLoop()","Sumar width a su posición horizontal"],"pregunta":"Una pelota llega al borde inferior del canvas y quieres que rebote hacia arriba. ¿Qué cambio consigue ese rebote?"},{"correcta":2,"explicacion":"En la reaparición, la figura no cambia de sentido: sale por un lado y entra por el opuesto. En el rebote, en cambio, invierte su velocidad.","opciones":["Oscilación","Paseo aleatorio","Reaparición por el lado contrario","Rebote elástico"],"pregunta":"Un círculo sale por completo por la parte inferior de la pantalla y vuelve a entrar por la parte superior. ¿Cómo se llama ese comportamiento en los bordes?"},{"correcta":3,"explicacion":"Seno y coseno proceden del círculo de radio 1, por lo que su resultado siempre está entre -1 y 1. Para usarlo en pantalla suele ampliarse con map().","opciones":["Entre 0 y 255","Entre 0 y width","Entre 0 y 1","Entre -1 y 1"],"pregunta":"¿Entre qué valores se mueven siempre los resultados de sin() y de cos()?"},{"correcta":1,"explicacion":"Una vuelta completa son 360 grados o 2 pi radianes, así que un cuarto de vuelta son 90 grados y pi medios. En p5.js esa constante se llama HALF_PI.","opciones":["A 180 grados y 2 radianes completos","A 90 grados y medio pi, que se escribe HALF_PI","A 360 grados y pi radianes","A 45 grados y pi radianes"],"pregunta":"Necesitas expresar en p5.js un cuarto de vuelta para una oscilación. ¿A qué equivale ese ángulo?"},{"correcta":2,"explicacion":"En el canvas el eje y crece hacia abajo, al contrario que en el plano matemático habitual. Eso invierte el sentido visual del giro y lo hace horario.","opciones":["Porque sin() siempre devuelve valores positivos","Porque el radio del círculo unitario es negativo","Porque el eje vertical crece hacia abajo en la pantalla","Porque los radianes se cuentan al revés que los grados"],"pregunta":"En p5.js los ángulos aumentan girando como las manecillas de un reloj. ¿Por qué ocurre eso?"},{"correcta":0,"explicacion":"El movimiento circular combina ambas funciones: cos() controla la posición horizontal y sin() la vertical. Multiplicadas por el radio y sumadas al centro describen la circunferencia.","opciones":["La x con cos() por el radio y la y con sin() por el radio, sumadas al centro","Ambas coordenadas con random() entre cero y el radio","La x con noise() y la y con frameCount","Ambas coordenadas sumando la misma velocidad a la posición anterior"],"pregunta":"Para que un punto dé vueltas alrededor de un centro con un radio fijo, ¿cómo se calculan sus coordenadas en cada frame?"},{"correcta":2,"explicacion":"Cada llamada a random() entrega un valor nuevo que no depende del anterior. Al usarlo como posición absoluta, la figura aparece en lugares sin conexión entre un frame y el siguiente.","opciones":["random() tarda varios frames en calcular cada valor","random() solo puede usarse dentro de setup()","Cada valor nuevo es independiente del anterior, sin relación con la posición previa","random() siempre devuelve el mismo número en cada frame"],"pregunta":"Si asignas directamente un valor de random() como posición de una figura en cada frame, el resultado se ve como saltos bruscos y sin continuidad. ¿Cuál es la causa?"},{"correcta":1,"explicacion":"El paseo aleatorio no fija la posición con random(), sino que suma un paso pequeño y aleatorio a la posición que ya tenía. El rumbo es impredecible, pero el movimiento es continuo.","opciones":["Dibujando la figura solo en algunos frames al azar","Sumando a la posición actual un desplazamiento pequeño y aleatorio en cada frame","Usando random() para elegir el color en lugar de la posición","Reemplazando draw() por una función que se ejecuta una sola vez"],"pregunta":"En un paseo aleatorio, la figura se mueve de forma impredecible pero sin dar saltos grandes. ¿Cómo se logra ese efecto?"},{"correcta":2,"explicacion":"El ruido Perlin de noise() hace que entradas cercanas produzcan salidas cercanas, por eso su curva es irregular pero suave. La de random() es una sucesión de picos sin continuidad.","opciones":["Es una onda perfectamente regular que se repite siempre igual","Solo toma los valores 0 y 1, sin intermedios","Es irregular pero continua y suave, sin picos aislados","Crece sin parar a medida que pasa el tiempo"],"pregunta":"Comparas la gráfica de noise() con la de random() en el tiempo. ¿Qué rasgo distingue a la de noise()?"}],"tema":7,"titulo":"Tema 7. Movimiento"},{"preguntas":[{"correcta":3,"explicacion":"Por defecto, text() toma como referencia el extremo izquierdo de la línea base sobre la que se apoyan las letras. Por eso su punto queda abajo a la izquierda, distinto al de las imágenes.","opciones":["El centro exacto del bloque de texto","La esquina superior izquierda del bloque","El extremo derecho de la primera línea","El extremo izquierdo de la línea base, abajo a la izquierda"],"pregunta":"Escribes un texto con text() en las coordenadas 100, 200. Por defecto, ¿qué punto del texto queda situado exactamente en esas coordenadas?"},{"correcta":0,"explicacion":"textAlign() recibe primero la alineación horizontal y después la vertical. Para centrar en ambos ejes se usa CENTER en los dos parámetros.","opciones":["textAlign(CENTER, CENTER)","textAlign(LEFT, TOP)","textAlign(CENTER, LEFT)","textAlign(RIGHT, BOTTOM)"],"pregunta":"Quieres que un título quede centrado tanto en horizontal como en vertical respecto a su punto de referencia. ¿Qué combinación de textAlign() lo consigue?"},{"correcta":1,"explicacion":"loadFont() carga el archivo de la fuente, en .ttf o .otf, y lo guarda en una variable. Después textFont() selecciona esa fuente ya cargada para dibujar el texto.","opciones":["textStyle()","loadFont()","textSize()","createFont() automática de draw()"],"pregunta":"Tienes el archivo de una tipografía en formato .otf y quieres usarla en tu sketch. ¿Qué función la carga en una variable para poder activarla después?"},{"correcta":2,"explicacion":"La carga de archivos externos es asíncrona: el navegador no espera a que termine. preload() resuelve eso porque bloquea el inicio del sketch hasta que sus cargas finalizan.","opciones":["draw(), porque se repite hasta que el archivo llega","mousePressed(), porque espera la acción del usuario","preload(), porque no deja empezar setup() ni draw() hasta cargar todo lo que contiene","windowResized(), porque recarga la página con el archivo listo"],"pregunta":"Un sketch a veces intenta dibujar una imagen que todavía no terminó de descargarse. ¿Qué función de p5.js evita ese problema?"},{"correcta":0,"explicacion":"Cargar y dibujar son pasos distintos: loadImage() trae la imagen y la guarda en una variable, e image() la pinta en el canvas con sus coordenadas.","opciones":["loadImage() carga y image() dibuja","image() carga y loadImage() dibuja","createImg() carga y tint() dibuja","get() carga y image() dibuja"],"pregunta":"En tu código cargas una foto en una variable dentro de preload() y luego la muestras en el canvas. ¿Qué par de funciones cumple cada tarea?"},{"correcta":2,"explicacion":"El modo por defecto de imageMode() es CORNER, que coloca la imagen desde su esquina superior izquierda. Si no se indican ancho y alto, se dibuja con su tamaño original.","opciones":["Desde su centro y reducida a la mitad","Desde su esquina inferior derecha y con el tamaño del canvas","Desde su esquina superior izquierda y con su tamaño original","Desde la línea base del texto y con ancho fijo de 100 píxeles"],"pregunta":"Dibujas una imagen con image() sin cambiar su modo. ¿Desde qué punto se coloca en el canvas y con qué tamaño?"},{"correcta":1,"explicacion":"noTint() restaura el aspecto original tras un tint(). En cambio filter() no se limita a una imagen: aplica su efecto a todo lo dibujado en el canvas.","opciones":["tint() es permanente y filter() solo afecta a la imagen indicada","noTint() quita el tinte y filter() se aplica a todo el canvas, no solo a una imagen","noTint() borra la imagen y filter() cambia su tamaño","tint() cambia el archivo original guardado en el servidor"],"pregunta":"Aplicaste tint() a una imagen y ahora quieres que vuelva a verse con sus colores normales, y además dudas sobre filter(). ¿Qué afirmación es correcta?"},{"correcta":0,"explicacion":"blendMode() define el modo de fusión del canvas, con BLEND como valor por defecto y opciones como ADD, MULTIPLY o SCREEN. imageMode(), en cambio, solo cambia el punto de referencia de las imágenes.","opciones":["blendMode()","get()","tint()","imageMode()"],"pregunta":"Quieres cambiar cómo se mezclan los colores de lo que dibujas con lo que ya hay en el canvas, por ejemplo sumando brillo. ¿Qué función controla ese modo de fusión?"},{"correcta":3,"explicacion":"get() devuelve el color de unas coordenadas concretas de una imagen, aunque esa imagen nunca se dibuje. Ese color puede usarse luego como relleno de cualquier forma.","opciones":["filter(), pasándole las coordenadas del ratón","loadImage(), pasándole mouseX y mouseY","blendMode(), con el modo GET","get(), pasándole las coordenadas del punto"],"pregunta":"Sin mostrar una foto en pantalla, quieres pintar una elipse con el color exacto del punto de esa foto que está bajo el ratón. ¿Qué función te da ese color?"},{"correcta":1,"explicacion":"play() reproduce un video una vez y loop() hace que al terminar vuelva a empezar. La webcam, creada con createCapture() y la constante VIDEO, captura de forma continua sin reproducción, y tanto ella como el video generan un elemento en la página que se oculta con hide() para verlos solo en el canvas con image().","opciones":["El video se repite con play(), que lo reproduce en bucle, y la webcam necesita loop() para empezar","El video se repite con loop() y no con play(), que lo pasa una sola vez, y la webcam se crea con createCapture(VIDEO) y captura de forma continua sin darle a reproducir","El video y la webcam se crean igual, con loadImage(), y ninguno necesita ocultarse fuera del canvas","La webcam se crea con createVideo() y el video con createCapture(VIDEO), y ambos se dibujan sin usar image()"],"pregunta":"Preparas un archivo de video para que se repita sin parar en el canvas y además conectas la cámara web. ¿Qué afirmación reúne bien ambos casos?"}],"tema":8,"titulo":"Tema 8. Multimedia"},{"preguntas":[{"correcta":2,"explicacion":"La clase es la plantilla y cada ejemplar concreto creado desde ella es un objeto, con sus propios valores. Propiedades y métodos son partes de esa estructura, no el ejemplar.","opciones":["Método","Propiedad","Objeto","Constructor"],"pregunta":"En un sketch defines una plantilla general para representar flores, con sus datos y comportamientos. ¿Cómo se llama cada ejemplar concreto que creas a partir de esa plantilla?"},{"correcta":0,"explicacion":"this hace referencia al propio objeto, así que this.posX es su propiedad guardada. El valor de la derecha, pPosX, es solo el dato recibido como parámetro.","opciones":["La propiedad posX del propio objeto que se está creando","Una variable global llamada posX","El parámetro pPosX sin modificarlo","El nombre de la clase a la que pertenece el objeto"],"pregunta":"Dentro del constructor aparece la línea this.posX = pPosX. ¿Qué guarda exactamente this.posX?"},{"correcta":3,"explicacion":"En el vocabulario de objetos, las variables de una clase son sus propiedades y sus funciones son sus métodos. Lo que cambia respecto a variables y funciones sueltas es la organización.","opciones":["Índices y elementos","Argumentos y parámetros","Arrays y bucles","Propiedades y métodos"],"pregunta":"Al revisar una clase, ves unas variables vinculadas a ella y unas funciones también vinculadas a ella. ¿Cómo se llaman respectivamente?"},{"correcta":1,"explicacion":"new, seguido del nombre de la clase y los paréntesis, crea un objeto llamando al constructor. Los valores entre paréntesis son los argumentos que ese constructor recibe.","opciones":["Se declara un array de ocho flores","Se crea un objeto Flower llamando a su constructor con tres argumentos","Se invoca el método display de Flower","Se copia la clase Flower en la variable f"],"pregunta":"Observa el fragmento: let f = new Flower(100, 200, 8); ¿Qué está ocurriendo en esa línea?"},{"correcta":2,"explicacion":"Los índices empiezan en cero, por lo que el índice 1 corresponde al segundo elemento, que es 100. El primer valor, 20, está en el índice 0.","opciones":["20","500","100","3"],"pregunta":"Un array se define así: let values = [20, 100, 500]; ¿Qué valor devuelve values[1]?"},{"correcta":3,"explicacion":"length indica la cantidad total, pero el último índice siempre es uno menos que ese total porque el conteo empieza en cero. Con cinco elementos, el último índice es 4.","opciones":["array[array.length]","array[array.length + 1]","array[5]","array[array.length - 1]"],"pregunta":"Tienes un array con cinco elementos y quieres acceder al último usando length. ¿Qué expresión debes usar?"},{"correcta":0,"explicacion":"push() añade un elemento nuevo al final del array, ideal para incorporar objetos creados en tiempo de ejecución. pop() hace lo contrario, retira el último elemento.","opciones":["push()","pop()","length","random()"],"pregunta":"Durante la ejecución, cada clic del ratón debe añadir un coche nuevo al final de la lista de coches, sin declarar una variable nueva. ¿Qué método del array conviene usar?"},{"correcta":1,"explicacion":"pop() elimina el elemento de la última posición del array. No borra una posición cualquiera ni el primer elemento.","opciones":["push()","pop()","display()","new"],"pregunta":"Una lista guarda los nombres de varios colores y necesitas retirar únicamente el elemento que ocupa la última posición. ¿Qué método lo hace?"},{"correcta":3,"explicacion":"Es el patrón de un array de objetos: el bucle visita cada posición hasta length y, en cada una, invoca los métodos del objeto guardado ahí. Así se maneja toda la lista con pocas líneas.","opciones":["Crea diez coches nuevos en cada frame","Ordena los coches por velocidad","Elimina los coches que salen del lienzo","Recorre un array de objetos y llama a los métodos de cada coche"],"pregunta":"Observa el fragmento: for (let i = 0; i < cars.length; i++) { cars[i].move(); cars[i].display(); } ¿Qué logra este código?"},{"correcta":1,"explicacion":"En un array dentro de otro, el primer índice elige la pareja y el segundo elige el elemento dentro de ella. Con [0][0] obtienes el primer número de la primera pareja.","opciones":["A la segunda pareja completa","Al primer número de la primera pareja","A la cantidad total de parejas","Al último número de la última pareja"],"pregunta":"Un array anidado guarda parejas de coordenadas y lees positions[0][0]. ¿A qué dato accedes?"}],"tema":9,"titulo":"Tema 9. Objetos y arrays"},{"preguntas":[{"correcta":1,"explicacion":"CSV significa valores separados por comas y es texto plano: cada línea es una fila y las comas separan las columnas. Cualquier hoja de cálculo puede exportar una tabla en este formato.","opciones":["JSON","CSV","HTML","API_KEY"],"pregunta":"Te entregan un archivo de texto plano donde cada línea es una fila y los valores de cada columna van separados por comas. ¿De qué formato se trata?"},{"correcta":2,"explicacion":"El parámetro header señala que la primera fila es la cabecera con los nombres de las columnas, para que no se trate como un registro más. No recorta ni modifica la tabla.","opciones":["Que añada un encabezado nuevo a la tabla","Que solo lea la primera fila de datos","Que la primera fila contiene los nombres de las columnas y no es un dato más","Que ordene la tabla por la primera columna"],"pregunta":"Cargas una tabla con loadTable indicando el parámetro header como segundo argumento. ¿Qué le estás diciendo al programa con eso?"},{"correcta":0,"explicacion":"get() recibe primero la fila y después la columna, y ambos índices empiezan en cero. Por eso (1, 2) es la segunda fila y la tercera columna.","opciones":["A la segunda fila y la tercera columna","A la primera fila y la segunda columna","A la fila 12 de la tabla","A la tercera fila y la segunda columna"],"pregunta":"En una tabla cargada en p5.js ejecutas lakesData.get(1, 2). ¿A qué celda te estás refiriendo?"},{"correcta":3,"explicacion":"getNum() obtiene la celda ya convertida en número, mientras que get() puede entregarla como cadena de texto. Para cantidades con las que vas a calcular, getNum() es la opción adecuada.","opciones":["getRowCount()","loadTable()","Object.keys()","getNum()"],"pregunta":"Necesitas operar matemáticamente con la superficie de unos lagos guardada en una tabla, y no quieres que el valor llegue como texto. ¿Qué función debes usar para leer esa celda?"},{"correcta":1,"explicacion":"getRowCount() devuelve el número de filas de una tabla cargada con loadTable, y ese resultado se usa como límite del bucle. Es un método propio de las tablas, no de los objetos JSON.","opciones":["getNum()","getRowCount()","loadJSON()","Object.keys()"],"pregunta":"Vas a recorrer todas las filas de una tabla con un bucle for y necesitas saber cuántas filas tiene para fijar el límite. ¿Qué método te da ese dato?"},{"correcta":2,"explicacion":"loadJSON devuelve un objeto, no una tabla, así que no tiene getRowCount. Contar sus claves con Object.keys y tomar length da el total de elementos para recorrerlo.","opciones":["El número de columnas de una tabla CSV","El texto completo del archivo JSON","La cantidad de claves del objeto cargado","El precio actualizado de un servicio web"],"pregunta":"Observa el fragmento: let total = Object.keys(lakesData).length; Si lakesData vino de un archivo JSON, ¿qué obtienes en total?"},{"correcta":0,"explicacion":"En JSON cada elemento es un objeto y se accede a sus propiedades con punto, como lakesData[i].name. No hace falta separar los datos en un array por cada columna, como ocurre con las tablas.","opciones":["lakesData[i].name","lakesData.get(i, name)","lakesData.name[i].get()","loadJSON(lakesData, i)"],"pregunta":"Unos datos JSON ya están cargados en lakesData como un array de objetos. ¿Cómo accedes al nombre del lago que está en la posición i?"},{"correcta":3,"explicacion":"Una API es la interfaz para pedir datos a un servidor web y recibir su respuesta, habitualmente en JSON. El procedimiento con loadJSON es el mismo que con un JSON local, solo cambia el origen.","opciones":["Un archivo CSV en Files","El parámetro header de loadTable","Una librería de dibujo","Una API"],"pregunta":"Quieres que tu sketch muestre un dato que se actualiza en un servidor externo, sin cargar ningún archivo local. ¿Qué recurso te permite pedir esos datos y recibirlos, normalmente en JSON?"},{"correcta":1,"explicacion":"La query precisa qué datos pides dentro del servicio, mientras que la API_KEY es la clave personal que identifica quién accede. La dirección por sí sola solo localiza el servicio.","opciones":["URL y header","Query y API_KEY","API_KEY y query","JSON y CSV"],"pregunta":"En la dirección que pasas a loadJSON aparecen dos añadidos distintos: uno precisa qué artículos quieres y otro acredita tu acceso al servicio. ¿Cómo se llaman, en ese orden?"},{"correcta":2,"explicacion":"Las librerías tienen dos vías de carga: activarlas desde la barra lateral cuando están en el catálogo, o enlazarlas en index.html con una etiqueta script colocada antes de la del sketch. Su procedencia, sea del equipo de p5.js o de la comunidad, no impide usarlas.","opciones":["Pedirla a través de una API con tu API_KEY","Convertirla primero a formato CSV","Editar index.html, subir su archivo a Files y colocar su etiqueta script antes de la que carga tu sketch","Cargarla dentro de draw con loadTable"],"pregunta":"Una librería que quieres usar no aparece en el catálogo de la barra lateral de OpenProcessing. ¿Qué otra vía tienes para cargarla en tu sketch?"}],"tema":10,"titulo":"Tema 10. Datos y librerías"}];
+        var LETTERS = ["A", "B", "C", "D"];
+
+        var state = {
+          view: "estudio",
+          studyTema: 1,
+          testTema: 1,
+          answers: {}, // answers[tema] = { indicePreguntaOriginal: indiceOpcionOriginal }
+          quizOrder: {} // quizOrder[tema] = [{ qi, opciones: [indicesOriginales en orden de pantalla] }]
+        };
+        testData.forEach(function (t) { state.answers[t.tema] = {}; });
+
+        function esc(s) {
+          return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        }
+        function inline(s) {
+          return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+        }
+
+        /* ---------- Render de Markdown (subconjunto usado en los resúmenes) ---------- */
+        function renderMD(md) {
+          var lines = md.split("\n");
+          var html = "";
+          var i = 0;
+          var inList = false;
+          function closeList() { if (inList) { html += "</ul>"; inList = false; } }
+          while (i < lines.length) {
+            var line = lines[i];
+            var m;
+            if (line.trim().indexOf("```") === 0) {
+              closeList();
+              var buf = [];
+              i++;
+              while (i < lines.length && lines[i].trim().indexOf("```") !== 0) { buf.push(lines[i]); i++; }
+              i++;
+              html += "<pre><code>" + esc(buf.join("\n")) + "</code></pre>";
+              continue;
+            }
+            if (/^\s*---+\s*$/.test(line)) { closeList(); i++; continue; }
+            if ((m = line.match(/^###\s+(.*)$/))) { closeList(); html += "<h3>" + inline(m[1]) + "</h3>"; i++; continue; }
+            if ((m = line.match(/^##\s+(.*)$/))) { closeList(); html += "<h2>" + inline(m[1]) + "</h2>"; i++; continue; }
+            if ((m = line.match(/^#\s+(.*)$/))) { closeList(); html += "<h2>" + inline(m[1]) + "</h2>"; i++; continue; }
+            if ((m = line.match(/^\s*-\s+(.*)$/))) {
+              if (!inList) { html += "<ul>"; inList = true; }
+              html += "<li>" + inline(m[1]) + "</li>";
+              i++; continue;
+            }
+            if (line.trim() === "") { closeList(); i++; continue; }
+            closeList();
+            var para = [line];
+            i++;
+            while (i < lines.length &&
+                   lines[i].trim() !== "" &&
+                   !/^#{1,3}\s/.test(lines[i]) &&
+                   !/^\s*-\s/.test(lines[i]) &&
+                   lines[i].trim().indexOf("```") !== 0 &&
+                   !/^\s*---+\s*$/.test(lines[i])) {
+              para.push(lines[i]);
+              i++;
+            }
+            html += "<p>" + inline(para.join(" ")) + "</p>";
+          }
+          closeList();
+          return html;
+        }
+
+        /* ---------- Utilidades de progreso ---------- */
+        function temaTest(n) {
+          for (var i = 0; i < testData.length; i++) if (testData[i].tema === n) return testData[i];
+          return null;
+        }
+        function temaStudy(n) {
+          for (var i = 0; i < studyData.temas.length; i++) if (studyData.temas[i].tema === n) return studyData.temas[i];
+          return null;
+        }
+        function stats(n) {
+          var t = temaTest(n);
+          var ans = state.answers[n] || {};
+          var answered = 0, correct = 0;
+          t.preguntas.forEach(function (q, qi) {
+            if (Object.prototype.hasOwnProperty.call(ans, qi)) {
+              answered++;
+              if (ans[qi] === q.correcta) correct++;
+            }
+          });
+          return { answered: answered, correct: correct, total: t.preguntas.length, done: answered === t.preguntas.length };
+        }
+        function shortTitle(titulo) {
+          return titulo.replace(/^Tema \d+\.\s*/, "");
+        }
+
+        /* ---------- Orden revuelto del test ---------- */
+        function shuffledIndices(count) {
+          var arr = [];
+          for (var i = 0; i < count; i++) arr.push(i);
+          for (var j = arr.length - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var tmp = arr[j];
+            arr[j] = arr[k];
+            arr[k] = tmp;
+          }
+          return arr;
+        }
+        function buildQuizOrder(n) {
+          var t = temaTest(n);
+          if (!t) return [];
+          var order = shuffledIndices(t.preguntas.length).map(function (qi) {
+            return { qi: qi, opciones: shuffledIndices(t.preguntas[qi].opciones.length) };
+          });
+          state.quizOrder[n] = order;
+          return order;
+        }
+        function ensureQuizOrder(n) {
+          if (state.quizOrder[n] && state.quizOrder[n].length) return state.quizOrder[n];
+          return buildQuizOrder(n);
+        }
+
+        /* ---------- Navegación entre vistas ---------- */
+        var tabEstudio = document.getElementById("tab-estudio");
+        var tabTest = document.getElementById("tab-test");
+        var viewEstudio = document.getElementById("view-estudio");
+        var viewTest = document.getElementById("view-test");
+
+        function showView(v, scroll) {
+          if (v !== state.view) { stopReader(); pausePodcast(); }
+          state.view = v;
+          tabEstudio.setAttribute("aria-selected", v === "estudio" ? "true" : "false");
+          tabTest.setAttribute("aria-selected", v === "test" ? "true" : "false");
+          viewEstudio.classList.toggle("hidden", v !== "estudio");
+          viewTest.classList.toggle("hidden", v !== "test");
+          if (scroll !== false) window.scrollTo({ top: 0, behavior: "auto" });
+        }
+        tabEstudio.addEventListener("click", function () { showView("estudio"); });
+        tabTest.addEventListener("click", function () { showView("test"); });
+
+        /* ---------- ESTUDIO ---------- */
+        var studyNav = document.getElementById("study-nav");
+        var studyKicker = document.getElementById("study-kicker");
+        var studyTitle = document.getElementById("study-title");
+        var studyBody = document.getElementById("study-body");
+        var studyPrev = document.getElementById("study-prev");
+        var studyNext = document.getElementById("study-next");
+        var studyToTest = document.getElementById("study-to-test");
+
+        function renderStudyNav() {
+          studyNav.innerHTML = "";
+          studyData.temas.forEach(function (t) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "tema-btn";
+            b.setAttribute("aria-current", t.tema === state.studyTema ? "true" : "false");
+            var st = stats(t.tema);
+            var badge = "";
+            if (st.done) badge = '<span class="badge">Test ' + st.correct + "/" + st.total + "</span>";
+            else if (st.answered > 0) badge = '<span class="badge mid">' + st.answered + "/" + st.total + " resp.</span>";
+            b.innerHTML = '<span class="num">' + t.tema + '</span><span class="tname">' + esc(shortTitle(t.titulo)) + "</span>" + badge;
+            b.addEventListener("click", function () { openStudy(t.tema); });
+            studyNav.appendChild(b);
+          });
+        }
+
+        function openStudy(n) {
+          stopReader();
+          state.studyTema = n;
+          var t = temaStudy(n);
+          studyKicker.textContent = "Tema " + n + " de 10";
+          studyTitle.textContent = shortTitle(t.titulo);
+          studyBody.innerHTML = renderMD(t.md);
+          // Envuelve la sección final de conceptos en una tarjeta destacada
+          var heads = studyBody.querySelectorAll("h2");
+          for (var i = 0; i < heads.length; i++) {
+            if (heads[i].textContent.indexOf("Para dominar antes del test") === 0) {
+              var box = document.createElement("div");
+              box.className = "mastery";
+              var parent = heads[i].parentNode;
+              parent.insertBefore(box, heads[i]);
+              box.appendChild(heads[i]);
+              var next = box.nextSibling;
+              while (next && next.tagName !== "H2") {
+                var cur = next;
+                next = cur.nextSibling;
+                box.appendChild(cur);
+              }
+              break;
+            }
+          }
+          studyToTest.textContent = "Hacer el test del Tema " + n;
+          setPodcast(n);
+          resetReaderStatus();
+          studyPrev.disabled = n <= 1;
+          studyNext.disabled = n >= 10;
+          renderStudyNav();
+        }
+
+        studyPrev.addEventListener("click", function () {
+          if (state.studyTema > 1) { openStudy(state.studyTema - 1); window.scrollTo({ top: 0 }); }
+        });
+        studyNext.addEventListener("click", function () {
+          if (state.studyTema < 10) { openStudy(state.studyTema + 1); window.scrollTo({ top: 0 }); }
+        });
+        studyToTest.addEventListener("click", function () {
+          openTest(state.studyTema);
+          showView("test");
+        });
+
+        /* ---------- TEST ---------- */
+        var testNav = document.getElementById("test-nav");
+        var quizHead = document.getElementById("quiz-head");
+        var quizList = document.getElementById("quiz-list");
+        var quizResult = document.getElementById("quiz-result");
+        var globalProgress = document.getElementById("global-progress");
+
+        function renderGlobalProgress() {
+          var totalAns = 0, totalOk = 0, doneTemas = 0;
+          testData.forEach(function (t) {
+            var st = stats(t.tema);
+            totalAns += st.answered;
+            totalOk += st.correct;
+            if (st.done) doneTemas++;
+          });
+          var pct = Math.round((totalAns / 100) * 100);
+          globalProgress.innerHTML =
+            "<p><strong>Tu avance general:</strong> " + totalAns + " de 100 preguntas respondidas, " +
+            totalOk + " aciertos. Temas completados: " + doneTemas + " de 10.</p>" +
+            '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Avance general del test"><div style="width:' + pct + '%"></div></div>';
+        }
+
+        function renderTestNav() {
+          testNav.innerHTML = "";
+          testData.forEach(function (t) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "tema-btn";
+            b.setAttribute("aria-current", t.tema === state.testTema ? "true" : "false");
+            var st = stats(t.tema);
+            var badge;
+            if (st.done) badge = '<span class="badge">' + st.correct + "/" + st.total + "</span>";
+            else if (st.answered > 0) badge = '<span class="badge mid">' + st.answered + "/" + st.total + " resp.</span>";
+            else badge = '<span class="badge mid">Sin empezar</span>';
+            b.innerHTML = '<span class="num">' + t.tema + '</span><span class="tname">' + esc(shortTitle(t.titulo)) + "</span>" + badge;
+            b.addEventListener("click", function () { openTest(t.tema); });
+            testNav.appendChild(b);
+          });
+        }
+
+        function renderQuizHead() {
+          var t = temaTest(state.testTema);
+          var st = stats(state.testTema);
+          var pct = Math.round((st.answered / st.total) * 100);
+          quizHead.innerHTML =
+            '<div class="qh-row"><h2>Tema ' + t.tema + ". " + esc(shortTitle(t.titulo)) + "</h2>" +
+            '<span class="qh-stats">Respondidas ' + st.answered + "/" + st.total + " · Aciertos " + st.correct + "</span></div>" +
+            '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + st.total + '" aria-valuenow="' + st.answered + '" aria-label="Progreso del tema"><div style="width:' + pct + '%"></div></div>' +
+            '<p class="qh-note">Preguntas y opciones en orden revuelto: cambian cada vez que inicias o reintentas el test.</p>';
+        }
+
+        function renderQuiz() {
+          var t = temaTest(state.testTema);
+          var ans = state.answers[state.testTema];
+          var order = ensureQuizOrder(state.testTema);
+          quizList.innerHTML = "";
+          order.forEach(function (entry, di) {
+            var q = t.preguntas[entry.qi];
+            var qi = entry.qi;
+            var card = document.createElement("article");
+            card.className = "qcard";
+            var answered = Object.prototype.hasOwnProperty.call(ans, qi);
+            var chosen = answered ? ans[qi] : -1;
+            var correctDisplay = entry.opciones.indexOf(q.correcta);
+
+            var head = document.createElement("div");
+            head.innerHTML =
+              '<p class="qnum">Pregunta ' + (di + 1) + " de " + t.preguntas.length + "</p>" +
+              '<p class="qtext">' + esc(q.pregunta) + "</p>";
+            card.appendChild(head);
+
+            var opts = document.createElement("div");
+            opts.className = "opts";
+            entry.opciones.forEach(function (oi, displayOi) {
+              var op = q.opciones[oi];
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "opt";
+              if (answered) {
+                b.disabled = true;
+                if (oi === q.correcta) b.classList.add("is-correct");
+                else if (oi === chosen) b.classList.add("is-wrong");
+                else b.classList.add("is-dim");
+              }
+              b.innerHTML = '<span class="letter">' + LETTERS[displayOi] + "</span><span>" + esc(op) + "</span>";
+              if (!answered) {
+                b.addEventListener("click", function () { answer(qi, oi); });
+              }
+              opts.appendChild(b);
+            });
+            card.appendChild(opts);
+
+            if (answered) {
+              var fb = document.createElement("div");
+              var ok = chosen === q.correcta;
+              fb.className = "feedback " + (ok ? "ok" : "no");
+              fb.innerHTML =
+                '<span class="verdict">' + (ok ? "Correcto." : "No es esa. La respuesta correcta es la " + LETTERS[correctDisplay] + ".") + "</span>" +
+                "<p><span class=\"exp-label\">Explicación: </span>" + esc(q.explicacion) + "</p>";
+              card.appendChild(fb);
+            }
+            quizList.appendChild(card);
+          });
+          renderResult();
+        }
+
+        function resultMessage(st) {
+          if (st.correct === 10) return "Dominado. Este tema ya lo traes listo para responderlo en el campus.";
+          if (st.correct >= 8) return "Muy bien. Repasa solo las preguntas que fallaste y queda cerrado.";
+          if (st.correct >= 6) return "Vas bien, pero vale la pena releer el resumen de este tema antes de seguir.";
+          return "Este tema necesita otra leída. Vuelve al resumen, fíjate en la sección final de conceptos y reintenta.";
+        }
+
+        function renderResult() {
+          var st = stats(state.testTema);
+          quizResult.innerHTML = "";
+          if (!st.done) return;
+          var n = state.testTema;
+          var box = document.createElement("div");
+          box.className = "result";
+          box.innerHTML =
+            '<div class="score">' + st.correct + " / " + st.total + "</div>" +
+            "<p><strong>Resultado del Tema " + n + ".</strong> " + esc(resultMessage(st)) + "</p>";
+          var actions = document.createElement("div");
+          actions.className = "actions";
+
+          var retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "btn";
+          retry.textContent = "Reintentar este test";
+          retry.addEventListener("click", function () {
+            state.answers[n] = {};
+            buildQuizOrder(n);
+            renderAllTest();
+            window.scrollTo({ top: 0 });
+          });
+          actions.appendChild(retry);
+
+          var back = document.createElement("button");
+          back.type = "button";
+          back.className = "btn ghost";
+          back.textContent = "Volver al resumen del Tema " + n;
+          back.addEventListener("click", function () {
+            openStudy(n);
+            showView("estudio");
+          });
+          actions.appendChild(back);
+
+          if (n < 10) {
+            var next = document.createElement("button");
+            next.type = "button";
+            next.className = "btn ghost";
+            next.textContent = "Test del Tema " + (n + 1);
+            next.addEventListener("click", function () { openTest(n + 1); window.scrollTo({ top: 0 }); });
+            actions.appendChild(next);
+          }
+          box.appendChild(actions);
+          quizResult.appendChild(box);
+        }
+
+        function answer(qi, oi) {
+          state.answers[state.testTema][qi] = oi;
+          renderQuizHead();
+          renderQuiz();
+          renderTestNav();
+          renderStudyNav();
+          renderGlobalProgress();
+        }
+
+        function renderAllTest() {
+          renderGlobalProgress();
+          renderTestNav();
+          renderQuizHead();
+          renderQuiz();
+        }
+
+        function openTest(n) {
+          state.testTema = n;
+          var ans = state.answers[n] || {};
+          if (Object.keys(ans).length === 0) buildQuizOrder(n);
+          renderAllTest();
+        }
+
+        /* ---------- ESCUCHA: PODCAST GRABADO ---------- */
+        var podcastAudio = document.getElementById("podcast-audio");
+        var podcastSub = document.getElementById("podcast-sub");
+
+        function pad2(n) { return (n < 10 ? "0" : "") + n; }
+        function fmtDuration(sec) {
+          if (!isFinite(sec) || sec <= 0) return "";
+          var m = Math.floor(sec / 60);
+          var s = Math.round(sec % 60);
+          if (s === 60) { m++; s = 0; }
+          return m + ":" + pad2(s);
+        }
+        function setPodcast(n) {
+          var src = "assets/tema-" + pad2(n) + ".mp3";
+          podcastAudio.pause();
+          podcastAudio.setAttribute("src", src);
+          podcastAudio.load();
+          podcastSub.textContent = "Audio grabado del resumen del Tema " + n + ".";
+        }
+        function pausePodcast() {
+          if (podcastAudio && !podcastAudio.paused) podcastAudio.pause();
+        }
+        podcastAudio.addEventListener("loadedmetadata", function () {
+          var d = fmtDuration(podcastAudio.duration);
+          if (d) podcastSub.textContent = "Audio grabado del resumen del Tema " + state.studyTema + ". Duración: " + d + ".";
+        });
+        podcastAudio.addEventListener("play", function () { stopReader(); });
+
+        /* ---------- ESCUCHA: LECTOR DE VOZ DEL NAVEGADOR ---------- */
+        var readerPlay = document.getElementById("reader-play");
+        var readerPause = document.getElementById("reader-pause");
+        var readerStop = document.getElementById("reader-stop");
+        var readerSpeed = document.getElementById("reader-speed");
+        var readerStatus = document.getElementById("reader-status");
+        var readerProgress = document.getElementById("reader-progress");
+        var readerBar = document.getElementById("reader-bar");
+        var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+
+        var readerState = "idle"; // idle | playing | paused
+        var readDone = false;
+        var readChunks = [];
+        var readIndex = 0;
+        var readSession = 0;
+        var readTimer = null;
+        var lastHighlighted = null;
+
+        function pickSpanishVoice() {
+          if (!synth) return null;
+          var voices = synth.getVoices() || [];
+          var mx = null, es = null;
+          for (var i = 0; i < voices.length; i++) {
+            var lang = (voices[i].lang || "").toLowerCase();
+            if (lang === "es-mx" && !mx) mx = voices[i];
+            else if (lang.indexOf("es") === 0 && !es) es = voices[i];
+          }
+          return mx || es || null;
+        }
+        if (synth && synth.onvoiceschanged !== undefined) {
+          synth.onvoiceschanged = function () { pickSpanishVoice(); };
+        }
+
+        function splitSentences(text) {
+          var parts = text.match(/[^.!?…]+[.!?…]+["')\]]*\s*|[^.!?…]+$/g) || [text];
+          var out = [];
+          parts.forEach(function (p) {
+            p = p.replace(/\s+/g, " ").trim();
+            while (p.length > 220) {
+              var cut = p.lastIndexOf(", ", 220);
+              if (cut < 80) cut = p.lastIndexOf(" ", 220);
+              if (cut < 80) cut = 220;
+              out.push(p.slice(0, cut).trim());
+              p = p.slice(cut).trim();
+            }
+            if (p) out.push(p);
+          });
+          return out;
+        }
+
+        function buildChunks() {
+          readChunks = [];
+          var els = studyBody.querySelectorAll("h2, h3, p, li");
+          for (var i = 0; i < els.length; i++) {
+            var text = (els[i].textContent || "").replace(/\s+/g, " ").trim();
+            if (!text) continue;
+            var pieces = splitSentences(text);
+            for (var j = 0; j < pieces.length; j++) {
+              readChunks.push({ text: pieces[j], el: els[i] });
+            }
+          }
+        }
+
+        function highlightChunk(i) {
+          if (lastHighlighted) lastHighlighted.classList.remove("reading-now");
+          lastHighlighted = null;
+          if (i >= 0 && i < readChunks.length) {
+            lastHighlighted = readChunks[i].el;
+            lastHighlighted.classList.add("reading-now");
+            if (lastHighlighted.scrollIntoView) {
+              lastHighlighted.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            }
+          }
+        }
+
+        function updateReaderUI() {
+          var total = readChunks.length;
+          var pct = total ? Math.round(((readerState === "idle" ? readIndex : readIndex + 1) / total) * 100) : 0;
+          if (readerState === "idle" && readIndex === 0) pct = 0;
+          if (readDone) pct = 100;
+          readerProgress.style.width = pct + "%";
+          readerBar.setAttribute("aria-valuenow", String(pct));
+          readerPlay.disabled = !synth || readerState !== "idle";
+          readerPause.disabled = !synth || readerState === "idle";
+          readerStop.disabled = !synth || readerState === "idle";
+          readerPause.textContent = readerState === "paused" ? "Reanudar" : "Pausar";
+        }
+
+        function resetReaderStatus() {
+          readIndex = 0;
+          readDone = false;
+          readChunks = [];
+          highlightChunk(-1);
+          if (!synth) {
+            readerStatus.textContent = "Tu navegador no tiene lector de voz. Puedes escuchar el audio grabado de arriba.";
+          } else {
+            readerStatus.textContent = "Listo para leer el Tema " + state.studyTema + " en voz alta.";
+          }
+          updateReaderUI();
+        }
+
+        function speakCurrent(session) {
+          if (session !== readSession || readerState !== "playing") return;
+          if (readIndex >= readChunks.length) { finishReader(); return; }
+          var chunk = readChunks[readIndex];
+          highlightChunk(readIndex);
+          readerStatus.textContent = "Leyendo el Tema " + state.studyTema + ": " + shortTitle(temaStudy(state.studyTema).titulo) + ". Parte " + (readIndex + 1) + " de " + readChunks.length + ".";
+          updateReaderUI();
+          var u = new SpeechSynthesisUtterance(chunk.text);
+          var voice = pickSpanishVoice();
+          if (voice) { u.voice = voice; u.lang = voice.lang; }
+          else { u.lang = "es-MX"; }
+          u.rate = parseFloat(readerSpeed.value) || 1;
+          u.onend = function () {
+            if (session !== readSession) return;
+            readIndex++;
+            speakCurrent(session);
+          };
+          u.onerror = function (ev) {
+            if (session !== readSession) return;
+            if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+            readIndex++;
+            speakCurrent(session);
+          };
+          synth.speak(u);
+        }
+
+        function startReader(fromIndex) {
+          if (!synth) return;
+          pausePodcast();
+          buildChunks();
+          if (!readChunks.length) {
+            readerStatus.textContent = "Este tema no tiene texto para leer.";
+            return;
+          }
+          readSession++;
+          readIndex = fromIndex || 0;
+          readDone = false;
+          readerState = "playing";
+          synth.cancel();
+          speakCurrent(readSession);
+          if (readTimer) clearInterval(readTimer);
+          readTimer = setInterval(function () {
+            if (synth && readerState === "playing" && synth.speaking && !synth.paused) synth.resume();
+          }, 10000);
+          updateReaderUI();
+        }
+
+        function finishReader() {
+          readerState = "idle";
+          readIndex = 0;
+          readDone = true;
+          if (readTimer) { clearInterval(readTimer); readTimer = null; }
+          highlightChunk(-1);
+          readerStatus.textContent = "Lectura terminada del Tema " + state.studyTema + ". Ya puedes hacer el test de este tema.";
+          updateReaderUI();
+        }
+
+        function stopReader() {
+          readSession++;
+          readerState = "idle";
+          readIndex = 0;
+          readDone = false;
+          if (readTimer) { clearInterval(readTimer); readTimer = null; }
+          if (synth) synth.cancel();
+          highlightChunk(-1);
+          if (readerStatus) {
+            readerStatus.textContent = synth
+              ? "Listo para leer el Tema " + state.studyTema + " en voz alta."
+              : "Tu navegador no tiene lector de voz. Puedes escuchar el audio grabado de arriba.";
+          }
+          if (readerProgress) updateReaderUI();
+        }
+
+        readerPlay.addEventListener("click", function () { startReader(0); });
+        readerPause.addEventListener("click", function () {
+          if (!synth) return;
+          if (readerState === "playing") {
+            synth.pause();
+            readerState = "paused";
+            readerStatus.textContent = "Lectura en pausa del Tema " + state.studyTema + ". Pulsa Reanudar para seguir.";
+          } else if (readerState === "paused") {
+            readerState = "playing";
+            synth.resume();
+            readerStatus.textContent = "Leyendo el Tema " + state.studyTema + ": " + shortTitle(temaStudy(state.studyTema).titulo) + ".";
+          }
+          updateReaderUI();
+        });
+        readerStop.addEventListener("click", function () { stopReader(); });
+        readerSpeed.addEventListener("change", function () {
+          if (readerState !== "idle") {
+            var idx = readIndex;
+            startReader(idx);
+          }
+        });
+        window.addEventListener("pagehide", function () { stopReader(); pausePodcast(); });
+
+        if (!synth) {
+          readerStatus.textContent = "Tu navegador no tiene lector de voz. Puedes escuchar el audio grabado de arriba.";
+          updateReaderUI();
+        }
+
+        /* ---------- Arranque ---------- */
+        openStudy(1);
+        openTest(1);
+        showView("estudio", false);
+      })();
+    </script>
+  </body>
+</html>
